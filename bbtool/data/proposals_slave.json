@@ -1,0 +1,1446 @@
+{
+  "schema_version": 1,
+  "symbols": [
+    {
+      "id": 1,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 57344
+      },
+      "kind": "global",
+      "name": "s_shared_share1",
+      "type": {
+        "kind": "array",
+        "elem": {
+          "kind": "u8"
+        },
+        "len": 6144
+      },
+      "summary": "shared RAM region \"share1\", 6144 byte(s) at 0xE000-0xF7FF",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "mame_source",
+          "file": "bublbobl.cpp",
+          "line": 317,
+          "symbol": "share1"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "hardware"
+      ]
+    },
+    {
+      "id": 2,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 0
+      },
+      "kind": "function",
+      "name": "s_reset",
+      "summary": "reset vector (0x0000), 2 block(s), 7 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "reset vector at 0x0000 is a discovered function entry (2 block(s), 7 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 3,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 8
+      },
+      "kind": "function",
+      "name": "s_rst_08",
+      "summary": "RST vector (0x0008), 1 block(s), 38 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0008 is a discovered function entry (1 block(s), 38 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 4,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 16
+      },
+      "kind": "function",
+      "name": "s_rst_10",
+      "summary": "RST vector (0x0010), 1 block(s), 32 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0010 is a discovered function entry (1 block(s), 32 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 5,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 24
+      },
+      "kind": "function",
+      "name": "s_rst_18",
+      "summary": "RST vector (0x0018), 1 block(s), 24 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0018 is a discovered function entry (1 block(s), 24 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 6,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 32
+      },
+      "kind": "function",
+      "name": "s_rst_20",
+      "summary": "RST vector (0x0020), 1 block(s), 16 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0020 is a discovered function entry (1 block(s), 16 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 7,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 40
+      },
+      "kind": "function",
+      "name": "s_rst_28",
+      "summary": "RST vector (0x0028), 1 block(s), 8 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0028 is a discovered function entry (1 block(s), 8 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 8,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 48
+      },
+      "kind": "function",
+      "name": "s_rst_30",
+      "summary": "RST vector (0x0030), 4 block(s), 35 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0030 is a discovered function entry (4 block(s), 35 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 9,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 56
+      },
+      "kind": "function",
+      "name": "s_rst_38",
+      "summary": "RST vector (0x0038), 1 block(s), 1 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "RST vector at 0x0038 is a discovered function entry (1 block(s), 1 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 10,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 102
+      },
+      "kind": "function",
+      "name": "s_nmi",
+      "summary": "NMI vector (0x0066), 1 block(s), 1 instruction(s)",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "vector",
+          "detail": "NMI vector at 0x0066 is a discovered function entry (1 block(s), 1 instruction(s))"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "vector"
+      ]
+    },
+    {
+      "id": 11,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 58263
+      },
+      "kind": "global",
+      "name": "s_in_e397_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 58263: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x00A9"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x012A"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 12,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 58839
+      },
+      "kind": "global",
+      "name": "s_in_e5d7_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 58839: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0992"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x09F6"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 13,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 58955
+      },
+      "kind": "global",
+      "name": "s_in_e64b_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 58955: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x00AF"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0552"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 14,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59024
+      },
+      "kind": "global",
+      "name": "s_var_e690_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59024: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x020C"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0239"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0BFC"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 15,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59025
+      },
+      "kind": "global",
+      "name": "s_var_e691_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59025: 11 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01BE"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x022F"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x026B"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 16,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59026
+      },
+      "kind": "global",
+      "name": "s_in_e692_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59026: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0221"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0C0B"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 17,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59044
+      },
+      "kind": "global",
+      "name": "s_var_e6a4_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59044: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01D6"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x021A"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0511"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 18,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59062
+      },
+      "kind": "global",
+      "name": "s_in_e6b6_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59062: 3 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0213"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x050B"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0C01"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 19,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59075
+      },
+      "kind": "global",
+      "name": "s_var_e6c3_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59075: 11 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01E6"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x025C"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0277"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 20,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59076
+      },
+      "kind": "global",
+      "name": "s_in_e6c4_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59076: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x024E"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0C30"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 21,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59094
+      },
+      "kind": "global",
+      "name": "s_var_e6d6_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59094: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01FC"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0247"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0538"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 22,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59112
+      },
+      "kind": "global",
+      "name": "s_in_e6e8_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59112: 3 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0240"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0532"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0C26"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 23,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59171
+      },
+      "kind": "global",
+      "name": "s_var_e723_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59171: 5 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x02E0"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0309"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x031D"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 24,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59184
+      },
+      "kind": "global",
+      "name": "s_var_e730_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59184: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0311"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0325"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x034F"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 25,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59191
+      },
+      "kind": "global",
+      "name": "s_var_e737_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59191: 6 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01B9"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0266"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0B98"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 26,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59243
+      },
+      "kind": "global",
+      "name": "s_var_e76b_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59243: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x03BB"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0640"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x08F0"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 27,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 59244
+      },
+      "kind": "global",
+      "name": "s_in_e76c_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 59244: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x03CA"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x08FF"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 28,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 60705
+      },
+      "kind": "global",
+      "name": "s_in_ed21_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 60705: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0285"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x02B6"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 29,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 60733
+      },
+      "kind": "global",
+      "name": "s_var_ed3d_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 60733: 7 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x01E1"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0207"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x056E"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 30,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62102
+      },
+      "kind": "global",
+      "name": "s_in_f296_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62102: 3 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x057D"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x05A3"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0CCE"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 31,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62588
+      },
+      "kind": "global",
+      "name": "s_in_f47c_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62588: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A30"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0ABA"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 32,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62590
+      },
+      "kind": "global",
+      "name": "s_in_f47e_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62590: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A35"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0AC0"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 33,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62667
+      },
+      "kind": "global",
+      "name": "s_in_f4cb_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62667: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A67"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0AF2"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 34,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62670
+      },
+      "kind": "global",
+      "name": "s_in_f4ce_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62670: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A6C"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0AF8"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 35,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62869
+      },
+      "kind": "global",
+      "name": "s_in_f595_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62869: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A9E"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0B2A"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 36,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62871
+      },
+      "kind": "global",
+      "name": "s_in_f597_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62871: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0AA4"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0B30"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 37,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 62892
+      },
+      "kind": "global",
+      "name": "s_in_f5ac_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 62892: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0B4C"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0B76"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 38,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 63083
+      },
+      "kind": "global",
+      "name": "s_in_f66b_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 63083: 2 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0072"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x02E7"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 39,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 63087
+      },
+      "kind": "global",
+      "name": "s_in_f66f_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 63087: 3 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x08F5"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0968"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x09C7"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 40,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 63092
+      },
+      "kind": "global",
+      "name": "s_var_f674_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "write-dominant global at 63092: 1 read(s), 5 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "write at 0x0429"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "write at 0x0474"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "write at 0x04AB"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 41,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 63094
+      },
+      "kind": "global",
+      "name": "s_var_f676_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 63094: 4 read(s), 0 write(s)",
+      "confidence": 0.7,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x098E"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0999"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x09F2"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": 42,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "shared_ram"
+        },
+        "addr": 63095
+      },
+      "kind": "global",
+      "name": "s_in_f677_maybe",
+      "type": {
+        "kind": "u8"
+      },
+      "summary": "read-dominant global at 63095: 3 read(s), 0 write(s)",
+      "confidence": 0.6,
+      "state": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0953"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x09AE"
+        },
+        {
+          "kind": "inference",
+          "rule": "data",
+          "detail": "read at 0x0A15"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "data"
+      ]
+    }
+  ]
+}

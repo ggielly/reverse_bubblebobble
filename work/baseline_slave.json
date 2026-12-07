@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "symbols": [
+    {
+      "id": 1,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 48
+      },
+      "kind": "function",
+      "name": "sub_30",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x30",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 2,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 56
+      },
+      "kind": "function",
+      "name": "sub_38",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x38",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 3,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 169
+      },
+      "kind": "function",
+      "name": "sub_A9",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xa9",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 4,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 304
+      },
+      "kind": "function",
+      "name": "sub_130",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x130",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 5,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 328
+      },
+      "kind": "function",
+      "name": "sub_148",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x148",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 6,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 330
+      },
+      "kind": "function",
+      "name": "sub_14A",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x14a",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 7,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 379
+      },
+      "kind": "function",
+      "name": "sub_17B",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x17b",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 8,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 400
+      },
+      "kind": "function",
+      "name": "sub_190",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x190",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 9,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 441
+      },
+      "kind": "function",
+      "name": "sub_1B9",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x1b9",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 10,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 524
+      },
+      "kind": "function",
+      "name": "sub_20C",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x20c",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 11,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 569
+      },
+      "kind": "function",
+      "name": "sub_239",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x239",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 12,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 614
+      },
+      "kind": "function",
+      "name": "sub_266",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x266",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 13,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 639
+      },
+      "kind": "function",
+      "name": "sub_27F",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x27f",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 14,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 692
+      },
+      "kind": "function",
+      "name": "sub_2B4",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x2b4",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 15,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 736
+      },
+      "kind": "function",
+      "name": "sub_2E0",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x2e0",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 16,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 875
+      },
+      "kind": "function",
+      "name": "sub_36B",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x36b",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 17,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 955
+      },
+      "kind": "function",
+      "name": "sub_3BB",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x3bb",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 18,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 1608
+      },
+      "kind": "function",
+      "name": "sub_648",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x648",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 19,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 1636
+      },
+      "kind": "function",
+      "name": "sub_664",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x664",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 20,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 1906
+      },
+      "kind": "function",
+      "name": "sub_772",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x772",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 21,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2288
+      },
+      "kind": "function",
+      "name": "sub_8F0",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0x8f0",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 22,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2608
+      },
+      "kind": "function",
+      "name": "sub_A30",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xa30",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 23,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2663
+      },
+      "kind": "function",
+      "name": "sub_A67",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xa67",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 24,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2718
+      },
+      "kind": "function",
+      "name": "sub_A9E",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xa9e",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 25,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2746
+      },
+      "kind": "function",
+      "name": "sub_ABA",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xaba",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 26,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2802
+      },
+      "kind": "function",
+      "name": "sub_AF2",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xaf2",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 27,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2858
+      },
+      "kind": "function",
+      "name": "sub_B2A",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xb2a",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 28,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2892
+      },
+      "kind": "function",
+      "name": "sub_B4C",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xb4c",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 29,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2934
+      },
+      "kind": "function",
+      "name": "sub_B76",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xb76",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 30,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 2968
+      },
+      "kind": "function",
+      "name": "sub_B98",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xb98",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 31,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3023
+      },
+      "kind": "function",
+      "name": "sub_BCF",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xbcf",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 32,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3068
+      },
+      "kind": "function",
+      "name": "sub_BFC",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xbfc",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 33,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3105
+      },
+      "kind": "function",
+      "name": "sub_C21",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xc21",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 34,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3142
+      },
+      "kind": "function",
+      "name": "sub_C46",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xc46",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 35,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3193
+      },
+      "kind": "function",
+      "name": "sub_C79",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xc79",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 36,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3238
+      },
+      "kind": "function",
+      "name": "sub_CA6",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xca6",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    },
+    {
+      "id": 37,
+      "at": {
+        "cpu": "slave",
+        "space": {
+          "kind": "rom_fixed"
+        },
+        "addr": 3278
+      },
+      "kind": "function",
+      "name": "sub_CCE",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "95fed493",
+          "addr": "0xcce",
+          "comment": "existing name imported as locked baseline"
+        }
+      ],
+      "aliases": [],
+      "tags": [
+        "auto_generated"
+      ]
+    }
+  ]
+}

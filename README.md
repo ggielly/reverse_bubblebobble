@@ -44,6 +44,13 @@ spéciaux suivants à être des potions.
   comme symboles verrouillés (11 noms humains, 410 noms auto étiquetés).
 - `work/analysis_master.json` — découverte statique : 682 fonctions,
   4 508 blocs, 24 759 instructions, 23 tables de saut, 8 077 xrefs.
+- `data/proposals_<cpu>.json` — noms proposés et validés (maître, esclave,
+  son), 0 erreur de politique.
+- `work/c/` — C généré pour les 3 Z80 (894 fonctions, 81 fichiers), compilé
+  avec `gcc -std=c11 -Wall -Wextra -Werror`.
+- `out/reports/` — rapports Markdown par CPU (couverture, symboles,
+  confiance, sauts non résolus, tables).
+- `bbtool/crates/bb-mcp/` — serveur MCP stdio `bbtool-mcp` (12 outils).
 - `docs/13_GENERICITE.md` — ajouter une ROM, un set ou une carte sans coder
   de constante de jeu dans l'outil.
 - `docs/14_FLUX_COMPLET.md` — pipeline de bout en bout (ingestion, analyse,

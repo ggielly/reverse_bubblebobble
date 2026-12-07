@@ -87,7 +87,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_memcpy(c);
         return 1;
     case 0x0199u:
-        m_memcpy_2(c);
+        m_sub_0199(c);
         return 1;
     case 0x01C0u:
         m_sub_01C0(c);
@@ -135,7 +135,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_020D(c);
         return 1;
     case 0x0245u:
-        m_wait_vblank(c);
+        m_sub_0245(c);
         return 1;
     case 0x026Cu:
         m_sub_026C(c);
@@ -150,22 +150,22 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_02AC(c);
         return 1;
     case 0x02BAu:
-        m_delay(c);
+        m_sub_02BA(c);
         return 1;
     case 0x02C8u:
-        m_delay_2(c);
+        m_sub_02C8(c);
         return 1;
     case 0x02D6u:
-        m_delay_3(c);
+        m_sub_02D6(c);
         return 1;
     case 0x02E4u:
-        m_delay_4(c);
+        m_sub_02E4(c);
         return 1;
     case 0x02F2u:
-        m_delay_5(c);
+        m_sub_02F2(c);
         return 1;
     case 0x0300u:
-        m_delay_6(c);
+        m_sub_0300(c);
         return 1;
     case 0x0301u:
         m_sub_0301(c);
@@ -174,13 +174,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0302(c);
         return 1;
     case 0x030Eu:
-        m_delay_7(c);
+        m_sub_030E(c);
         return 1;
     case 0x031Cu:
         m_sub_031C(c);
         return 1;
     case 0x0330u:
-        m_memset(c);
+        m_sub_0330(c);
         return 1;
     case 0x0339u:
         m_sub_0339(c);
@@ -189,25 +189,25 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_033E(c);
         return 1;
     case 0x0372u:
-        m_memset_2(c);
+        m_sub_0372(c);
         return 1;
     case 0x03B4u:
-        m_memcpy_3(c);
+        m_memcpy_03b4(c);
         return 1;
     case 0x03C2u:
         m_sub_03C2(c);
         return 1;
     case 0x03CBu:
-        m_delay_8(c);
+        m_sub_03CB(c);
         return 1;
     case 0x03D0u:
         m_sub_03D0(c);
         return 1;
     case 0x03E1u:
-        m_delay_9(c);
+        m_sub_03E1(c);
         return 1;
     case 0x03FDu:
-        m_delay_10(c);
+        m_sub_03FD(c);
         return 1;
     case 0x0403u:
         m_sub_0403(c);
@@ -252,7 +252,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0494(c);
         return 1;
     case 0x04ADu:
-        m_memcpy_4(c);
+        m_memcpy_04ad(c);
         return 1;
     case 0x04BEu:
         m_sub_04BE(c);
@@ -273,7 +273,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0524(c);
         return 1;
     case 0x0604u:
-        m_wait_vblank_2(c);
+        m_sub_0604(c);
         return 1;
     case 0x063Eu:
         m_sub_063E(c);
@@ -282,7 +282,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0673(c);
         return 1;
     case 0x068Cu:
-        m_wait_vblank_3(c);
+        m_sub_068C(c);
         return 1;
     case 0x06E6u:
         m_sub_06E6(c);
@@ -300,7 +300,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0730(c);
         return 1;
     case 0x0742u:
-        m_memcpy_5(c);
+        m_sub_0742(c);
         return 1;
     case 0x0800u:
         m_sub_0800(c);
@@ -327,10 +327,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0905(c);
         return 1;
     case 0x0967u:
-        m_wait_vblank_4(c);
+        m_sub_0967(c);
         return 1;
     case 0x09ECu:
-        m_memset_3(c);
+        m_sub_09EC(c);
         return 1;
     case 0x0A02u:
         m_sub_0A02(c);
@@ -360,13 +360,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0B02(c);
         return 1;
     case 0x0B30u:
-        m_memcpy_6(c);
+        m_memcpy_0b30(c);
         return 1;
     case 0x0B43u:
-        m_memcpy_7(c);
+        m_sub_0B43(c);
         return 1;
     case 0x0BC8u:
-        m_memcpy_8(c);
+        m_memcpy_0bc8(c);
         return 1;
     case 0x0BE4u:
         m_sub_0BE4(c);
@@ -381,7 +381,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0C99(c);
         return 1;
     case 0x0CACu:
-        m_memset_4(c);
+        m_sub_0CAC(c);
         return 1;
     case 0x0D01u:
         m_sub_0D01(c);
@@ -438,7 +438,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0E0C(c);
         return 1;
     case 0x0E22u:
-        m_delay_11(c);
+        m_sub_0E22(c);
         return 1;
     case 0x0E79u:
         m_sub_0E79(c);
@@ -456,10 +456,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_0E9A(c);
         return 1;
     case 0x0EAAu:
-        m_delay_12(c);
+        m_sub_0EAA(c);
         return 1;
     case 0x0EC6u:
-        m_memset_5(c);
+        m_sub_0EC6(c);
         return 1;
     case 0x0EE0u:
         m_sub_0EE0(c);
@@ -507,10 +507,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_1350(c);
         return 1;
     case 0x136Cu:
-        m_memcpy_9(c);
+        m_memcpy_136c(c);
         return 1;
     case 0x1387u:
-        m_wait_vblank_5(c);
+        m_sub_1387(c);
         return 1;
     case 0x13C4u:
         m_sub_13C4(c);
@@ -528,7 +528,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_149C(c);
         return 1;
     case 0x14BDu:
-        m_delay_13(c);
+        m_sub_14BD(c);
         return 1;
     case 0x14C0u:
         m_sub_14C0(c);
@@ -537,7 +537,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_14C2(c);
         return 1;
     case 0x14E1u:
-        m_delay_14(c);
+        m_sub_14E1(c);
         return 1;
     case 0x14E4u:
         m_sub_14E4(c);
@@ -597,7 +597,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_169F(c);
         return 1;
     case 0x1700u:
-        m_memcpy_10(c);
+        m_sub_1700(c);
         return 1;
     case 0x174Bu:
         m_sub_174B(c);
@@ -606,43 +606,43 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_174C(c);
         return 1;
     case 0x1775u:
-        m_memcpy_11(c);
+        m_sub_1775(c);
         return 1;
     case 0x189Du:
         m_sub_189D(c);
         return 1;
     case 0x18A5u:
-        m_memset_6(c);
+        m_sub_18A5(c);
         return 1;
     case 0x18BBu:
-        m_delay_15(c);
+        m_sub_18BB(c);
         return 1;
     case 0x18CFu:
-        m_memset_7(c);
+        m_sub_18CF(c);
         return 1;
     case 0x18E7u:
         m_sub_18E7(c);
         return 1;
     case 0x18EEu:
-        m_wait_vblank_6(c);
+        m_sub_18EE(c);
         return 1;
     case 0x1929u:
         m_sub_1929(c);
         return 1;
     case 0x1942u:
-        m_delay_16(c);
+        m_sub_1942(c);
         return 1;
     case 0x1958u:
-        m_wait_vblank_7(c);
+        m_sub_1958(c);
         return 1;
     case 0x199Cu:
-        m_wait_vblank_8(c);
+        m_sub_199C(c);
         return 1;
     case 0x1A18u:
         m_sub_1A18(c);
         return 1;
     case 0x1A93u:
-        m_wait_vblank_9(c);
+        m_sub_1A93(c);
         return 1;
     case 0x1A99u:
         m_sub_1A99(c);
@@ -657,10 +657,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_1B90(c);
         return 1;
     case 0x1BBAu:
-        m_delay_17(c);
+        m_sub_1BBA(c);
         return 1;
     case 0x1BCFu:
-        m_memset_8(c);
+        m_sub_1BCF(c);
         return 1;
     case 0x1C04u:
         m_sub_1C04(c);
@@ -672,7 +672,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_1C24(c);
         return 1;
     case 0x1E1Cu:
-        m_wait_vblank_10(c);
+        m_sub_1E1C(c);
         return 1;
     case 0x1FEEu:
         m_sub_1FEE(c);
@@ -747,7 +747,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_2355(c);
         return 1;
     case 0x2375u:
-        m_wait_vblank_11(c);
+        m_sub_2375(c);
         return 1;
     case 0x24B1u:
         m_sub_24B1(c);
@@ -759,7 +759,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_2578(c);
         return 1;
     case 0x264Bu:
-        m_wait_vblank_12(c);
+        m_sub_264B(c);
         return 1;
     case 0x269Eu:
         m_sub_269E(c);
@@ -768,7 +768,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_2776(c);
         return 1;
     case 0x27BBu:
-        m_memset_9(c);
+        m_sub_27BB(c);
         return 1;
     case 0x27CDu:
         m_sub_27CD(c);
@@ -780,7 +780,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_2873(c);
         return 1;
     case 0x2931u:
-        m_wait_vblank_13(c);
+        m_sub_2931(c);
         return 1;
     case 0x29CCu:
         m_sub_29CC(c);
@@ -789,7 +789,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_29FC(c);
         return 1;
     case 0x2AC3u:
-        m_wait_vblank_14(c);
+        m_sub_2AC3(c);
         return 1;
     case 0x2C24u:
         m_sub_2C24(c);
@@ -804,7 +804,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_2FB3(c);
         return 1;
     case 0x2FC9u:
-        m_memcpy_12(c);
+        m_sub_2FC9(c);
         return 1;
     case 0x2FE4u:
         m_sub_2FE4(c);
@@ -831,22 +831,22 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_3142(c);
         return 1;
     case 0x314Eu:
-        m_memcpy_13(c);
+        m_memcpy_314e(c);
         return 1;
     case 0x315Fu:
-        m_memcpy_14(c);
+        m_memcpy_315f(c);
         return 1;
     case 0x3170u:
         m_sub_3170(c);
         return 1;
     case 0x31E1u:
-        m_memcpy_15(c);
+        m_memcpy_31e1(c);
         return 1;
     case 0x31EDu:
         m_sub_31ED(c);
         return 1;
     case 0x3262u:
-        m_memcpy_16(c);
+        m_sub_3262(c);
         return 1;
     case 0x32BEu:
         m_sub_32BE(c);
@@ -882,19 +882,19 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_340B(c);
         return 1;
     case 0x3449u:
-        m_memcpy_17(c);
+        m_memcpy_3449(c);
         return 1;
     case 0x349Fu:
-        m_wait_vblank_15(c);
+        m_sub_349F(c);
         return 1;
     case 0x361Du:
         m_sub_361D(c);
         return 1;
     case 0x363Cu:
-        m_wait_vblank_16(c);
+        m_sub_363C(c);
         return 1;
     case 0x3648u:
-        m_memcpy_18(c);
+        m_sub_3648(c);
         return 1;
     case 0x36ACu:
         m_sub_36AC(c);
@@ -942,10 +942,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_38A4(c);
         return 1;
     case 0x38BDu:
-        m_delay_18(c);
+        m_sub_38BD(c);
         return 1;
     case 0x38F0u:
-        m_memset_10(c);
+        m_sub_38F0(c);
         return 1;
     case 0x3A0Du:
         m_sub_3A0D(c);
@@ -960,7 +960,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_3C57(c);
         return 1;
     case 0x3C60u:
-        m_memcpy_19(c);
+        m_sub_3C60(c);
         return 1;
     case 0x3CADu:
         m_sub_3CAD(c);
@@ -990,7 +990,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_403C(c);
         return 1;
     case 0x4195u:
-        m_wait_vblank_17(c);
+        m_sub_4195(c);
         return 1;
     case 0x41ECu:
         m_sub_41EC(c);
@@ -999,7 +999,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_41F5(c);
         return 1;
     case 0x420Bu:
-        m_memset_11(c);
+        m_sub_420B(c);
         return 1;
     case 0x4247u:
         m_sub_4247(c);
@@ -1023,7 +1023,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_450D(c);
         return 1;
     case 0x45F1u:
-        m_memset_12(c);
+        m_sub_45F1(c);
         return 1;
     case 0x4621u:
         m_sub_4621(c);
@@ -1035,10 +1035,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_46FD(c);
         return 1;
     case 0x4708u:
-        m_delay_19(c);
+        m_sub_4708(c);
         return 1;
     case 0x482Cu:
-        m_memset_13(c);
+        m_sub_482C(c);
         return 1;
     case 0x4869u:
         m_sub_4869(c);
@@ -1050,16 +1050,16 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_4B62(c);
         return 1;
     case 0x4B76u:
-        m_memset_14(c);
+        m_sub_4B76(c);
         return 1;
     case 0x4C35u:
         m_sub_4C35(c);
         return 1;
     case 0x4E4Au:
-        m_delay_20(c);
+        m_sub_4E4A(c);
         return 1;
     case 0x4EC1u:
-        m_memset_15(c);
+        m_sub_4EC1(c);
         return 1;
     case 0x4F0Fu:
         m_sub_4F0F(c);
@@ -1086,31 +1086,31 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_52A6(c);
         return 1;
     case 0x52B6u:
-        m_memcpy_20(c);
+        m_sub_52B6(c);
         return 1;
     case 0x5353u:
-        m_memcpy_21(c);
+        m_sub_5353(c);
         return 1;
     case 0x5416u:
         m_sub_5416(c);
         return 1;
     case 0x541Eu:
-        m_memcpy_22(c);
+        m_sub_541E(c);
         return 1;
     case 0x5498u:
-        m_memcpy_23(c);
+        m_memcpy_5498(c);
         return 1;
     case 0x54C2u:
-        m_memcpy_24(c);
+        m_memcpy_54c2(c);
         return 1;
     case 0x54EDu:
-        m_memcpy_25(c);
+        m_memcpy_54ed(c);
         return 1;
     case 0x5518u:
-        m_memcpy_26(c);
+        m_memcpy_5518(c);
         return 1;
     case 0x5543u:
-        m_memset_16(c);
+        m_sub_5543(c);
         return 1;
     case 0x555Bu:
         m_sub_555B(c);
@@ -1122,13 +1122,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_55DB(c);
         return 1;
     case 0x56ABu:
-        m_delay_21(c);
+        m_sub_56AB(c);
         return 1;
     case 0x5701u:
-        m_delay_22(c);
+        m_sub_5701(c);
         return 1;
     case 0x5719u:
-        m_memset_17(c);
+        m_sub_5719(c);
         return 1;
     case 0x5A0Du:
         m_sub_5A0D(c);
@@ -1146,13 +1146,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_5AD3(c);
         return 1;
     case 0x5B6Eu:
-        m_wait_vblank_18(c);
+        m_sub_5B6E(c);
         return 1;
     case 0x5C11u:
         m_sub_5C11(c);
         return 1;
     case 0x5C2Bu:
-        m_memset_18(c);
+        m_sub_5C2B(c);
         return 1;
     case 0x5F21u:
         m_sub_5F21(c);
@@ -1218,7 +1218,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_6283(c);
         return 1;
     case 0x62FBu:
-        m_delay_23(c);
+        m_sub_62FB(c);
         return 1;
     case 0x630Cu:
         m_sub_630C(c);
@@ -1230,7 +1230,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_634A(c);
         return 1;
     case 0x63D1u:
-        m_delay_24(c);
+        m_sub_63D1(c);
         return 1;
     case 0x645Cu:
         m_sub_645C(c);
@@ -1245,7 +1245,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_6755(c);
         return 1;
     case 0x67B3u:
-        m_memset_19(c);
+        m_sub_67B3(c);
         return 1;
     case 0x69BEu:
         m_sub_69BE(c);
@@ -1281,7 +1281,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_6EEF(c);
         return 1;
     case 0x6EF8u:
-        m_memcpy_27(c);
+        m_sub_6EF8(c);
         return 1;
     case 0x6FBFu:
         m_sub_6FBF(c);
@@ -1290,7 +1290,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_7064(c);
         return 1;
     case 0x7136u:
-        m_delay_25(c);
+        m_sub_7136(c);
         return 1;
     case 0x71C4u:
         m_sub_71C4(c);
@@ -1299,7 +1299,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_71E7(c);
         return 1;
     case 0x7205u:
-        m_delay_26(c);
+        m_sub_7205(c);
         return 1;
     case 0x7293u:
         m_sub_7293(c);
@@ -1323,7 +1323,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_7511(c);
         return 1;
     case 0x759Fu:
-        m_memset_20(c);
+        m_sub_759F(c);
         return 1;
     case 0x763Au:
         m_sub_763A(c);
@@ -1350,13 +1350,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_7969(c);
         return 1;
     case 0x7A27u:
-        m_wait_vblank_19(c);
+        m_sub_7A27(c);
         return 1;
     case 0x7AD9u:
-        m_delay_27(c);
+        m_sub_7AD9(c);
         return 1;
     case 0x7B01u:
-        m_delay_28(c);
+        m_sub_7B01(c);
         return 1;
     case 0x7B1Eu:
         m_sub_7B1E(c);
@@ -1401,13 +1401,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_81BC(c);
         return 1;
     case 0x8287u:
-        m_wait_vblank_20(c);
+        m_sub_8287(c);
         return 1;
     case 0x831Au:
-        m_delay_29(c);
+        m_sub_831A(c);
         return 1;
     case 0x834Fu:
-        m_delay_30(c);
+        m_sub_834F(c);
         return 1;
     case 0x837Fu:
         m_sub_837F(c);
@@ -1416,19 +1416,19 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_8417(c);
         return 1;
     case 0x844Au:
-        m_wait_vblank_21(c);
+        m_sub_844A(c);
         return 1;
     case 0x847Cu:
         m_sub_847C(c);
         return 1;
     case 0x848Eu:
-        m_memset_21(c);
+        m_sub_848E(c);
         return 1;
     case 0x854Eu:
         m_sub_854E(c);
         return 1;
     case 0x8691u:
-        m_memcpy_28(c);
+        m_sub_8691(c);
         return 1;
     case 0x86A8u:
         m_sub_86A8(c);
@@ -1497,25 +1497,25 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_8940(c);
         return 1;
     case 0x89B9u:
-        m_wait_vblank_22(c);
+        m_sub_89B9(c);
         return 1;
     case 0x89CDu:
         m_sub_89CD(c);
         return 1;
     case 0x8A18u:
-        m_wait_vblank_23(c);
+        m_sub_8A18(c);
         return 1;
     case 0x8AD1u:
         m_sub_8AD1(c);
         return 1;
     case 0x8AD7u:
-        m_memset_22(c);
+        m_sub_8AD7(c);
         return 1;
     case 0x8B6Bu:
         m_sub_8B6B(c);
         return 1;
     case 0x8B71u:
-        m_memset_23(c);
+        m_sub_8B71(c);
         return 1;
     case 0x8C0Eu:
         m_sub_8C0E(c);
@@ -1527,7 +1527,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_8C36(c);
         return 1;
     case 0x8C74u:
-        m_delay_31(c);
+        m_sub_8C74(c);
         return 1;
     case 0x8CC7u:
         m_sub_8CC7(c);
@@ -1536,7 +1536,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_8CE4(c);
         return 1;
     case 0x8CEAu:
-        m_delay_32(c);
+        m_sub_8CEA(c);
         return 1;
     case 0x8D8Bu:
         m_sub_8D8B(c);
@@ -1560,10 +1560,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_8EDF(c);
         return 1;
     case 0x8EFBu:
-        m_wait_vblank_24(c);
+        m_sub_8EFB(c);
         return 1;
     case 0x8F4Eu:
-        m_wait_vblank_25(c);
+        m_sub_8F4E(c);
         return 1;
     case 0x901Bu:
         m_sub_901B(c);
@@ -1611,7 +1611,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_91E2(c);
         return 1;
     case 0x9233u:
-        m_wait_vblank_26(c);
+        m_sub_9233(c);
         return 1;
     case 0x9241u:
         m_sub_9241(c);
@@ -1638,7 +1638,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_9435(c);
         return 1;
     case 0x948Cu:
-        m_wait_vblank_27(c);
+        m_sub_948C(c);
         return 1;
     case 0x9500u:
         m_sub_9500(c);
@@ -1653,10 +1653,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_95E8(c);
         return 1;
     case 0x9639u:
-        m_wait_vblank_28(c);
+        m_sub_9639(c);
         return 1;
     case 0x9695u:
-        m_wait_vblank_29(c);
+        m_sub_9695(c);
         return 1;
     case 0x9766u:
         m_sub_9766(c);
@@ -1683,13 +1683,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_984D(c);
         return 1;
     case 0x9893u:
-        m_wait_vblank_30(c);
+        m_sub_9893(c);
         return 1;
     case 0x9899u:
         m_sub_9899(c);
         return 1;
     case 0x98E5u:
-        m_wait_vblank_31(c);
+        m_sub_98E5(c);
         return 1;
     case 0x9900u:
         m_sub_9900(c);
@@ -1704,16 +1704,16 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_9911(c);
         return 1;
     case 0x99CCu:
-        m_delay_33(c);
+        m_sub_99CC(c);
         return 1;
     case 0x9A24u:
-        m_delay_34(c);
+        m_sub_9A24(c);
         return 1;
     case 0x9A83u:
         m_sub_9A83(c);
         return 1;
     case 0x9ADFu:
-        m_delay_35(c);
+        m_sub_9ADF(c);
         return 1;
     case 0x9BB2u:
         m_dispatch_9bb2(c);
@@ -1785,22 +1785,22 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_9CC0(c);
         return 1;
     case 0x9D35u:
-        m_wait_vblank_32(c);
+        m_sub_9D35(c);
         return 1;
     case 0x9D96u:
         m_sub_9D96(c);
         return 1;
     case 0x9EC2u:
-        m_delay_36(c);
+        m_sub_9EC2(c);
         return 1;
     case 0x9F24u:
-        m_delay_37(c);
+        m_sub_9F24(c);
         return 1;
     case 0x9F85u:
-        m_delay_38(c);
+        m_sub_9F85(c);
         return 1;
     case 0x9FDEu:
-        m_delay_39(c);
+        m_sub_9FDE(c);
         return 1;
     case 0xA037u:
         m_sub_A037(c);
@@ -1818,7 +1818,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_A121(c);
         return 1;
     case 0xA150u:
-        m_wait_vblank_33(c);
+        m_sub_A150(c);
         return 1;
     case 0xA378u:
         m_sub_A378(c);
@@ -1842,10 +1842,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_A4DA(c);
         return 1;
     case 0xA59Bu:
-        m_wait_vblank_34(c);
+        m_sub_A59B(c);
         return 1;
     case 0xA5FFu:
-        m_wait_vblank_35(c);
+        m_sub_A5FF(c);
         return 1;
     case 0xA6A5u:
         m_sub_A6A5(c);
@@ -1872,13 +1872,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_A7E4(c);
         return 1;
     case 0xA847u:
-        m_memcpy_29(c);
+        m_sub_A847(c);
         return 1;
     case 0xA8A4u:
         m_sub_A8A4(c);
         return 1;
     case 0xA8C7u:
-        m_memset_24(c);
+        m_sub_A8C7(c);
         return 1;
     case 0xAA08u:
         m_sub_AA08(c);
@@ -1887,10 +1887,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_AA21(c);
         return 1;
     case 0xAA2Eu:
-        m_delay_40(c);
+        m_sub_AA2E(c);
         return 1;
     case 0xAA5Cu:
-        m_delay_41(c);
+        m_sub_AA5C(c);
         return 1;
     case 0xAA82u:
         m_sub_AA82(c);
@@ -1914,7 +1914,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_AE9C(c);
         return 1;
     case 0xAEADu:
-        m_memset_25(c);
+        m_sub_AEAD(c);
         return 1;
     case 0xAEBCu:
         m_sub_AEBC(c);
@@ -1929,22 +1929,22 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_AEF7(c);
         return 1;
     case 0xAFD8u:
-        m_wait_vblank_36(c);
+        m_sub_AFD8(c);
         return 1;
     case 0xB0ACu:
         m_sub_B0AC(c);
         return 1;
     case 0xB14Au:
-        m_wait_vblank_37(c);
+        m_sub_B14A(c);
         return 1;
     case 0xB18Fu:
         m_sub_B18F(c);
         return 1;
     case 0xB20Eu:
-        m_delay_42(c);
+        m_sub_B20E(c);
         return 1;
     case 0xB24Du:
-        m_delay_43(c);
+        m_sub_B24D(c);
         return 1;
     case 0xB28Cu:
         m_sub_B28C(c);
@@ -1953,13 +1953,13 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_B2EB(c);
         return 1;
     case 0xB34Fu:
-        m_wait_vblank_38(c);
+        m_sub_B34F(c);
         return 1;
     case 0xB391u:
         m_sub_B391(c);
         return 1;
     case 0xB39Au:
-        m_wait_vblank_39(c);
+        m_sub_B39A(c);
         return 1;
     case 0xB3AFu:
         m_sub_B3AF(c);
@@ -1983,7 +1983,7 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_B7DE(c);
         return 1;
     case 0xB878u:
-        m_memcpy_30(c);
+        m_memcpy_b878(c);
         return 1;
     case 0xB884u:
         m_sub_B884(c);
@@ -1995,10 +1995,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_B8D3(c);
         return 1;
     case 0xB8FDu:
-        m_memset_26(c);
+        m_sub_B8FD(c);
         return 1;
     case 0xB97Au:
-        m_memset_27(c);
+        m_sub_B97A(c);
         return 1;
     case 0xB9B8u:
         m_sub_B9B8(c);
@@ -2031,16 +2031,16 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_BB2C(c);
         return 1;
     case 0xBB4Au:
-        m_wait_vblank_40(c);
+        m_sub_BB4A(c);
         return 1;
     case 0xBBCFu:
-        m_wait_vblank_41(c);
+        m_sub_BBCF(c);
         return 1;
     case 0xBC15u:
-        m_wait_vblank_42(c);
+        m_sub_BC15(c);
         return 1;
     case 0xBCF6u:
-        m_delay_44(c);
+        m_sub_BCF6(c);
         return 1;
     case 0xBD5Eu:
         m_sub_BD5E(c);
@@ -2052,10 +2052,10 @@ int bb_call(bb_cpu *c, uint16_t addr)
         m_sub_BE00(c);
         return 1;
     case 0xBEA9u:
-        m_wait_vblank_43(c);
+        m_sub_BEA9(c);
         return 1;
     case 0xBF61u:
-        m_memset_28(c);
+        m_sub_BF61(c);
         return 1;
     default:
         bb_unsupported(c, addr, "address is not a recovered function");

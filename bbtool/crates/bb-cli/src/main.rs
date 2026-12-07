@@ -11,9 +11,9 @@ use serde::Serialize;
 mod analyze;
 mod emit;
 mod ida;
-mod image;
 mod mame;
 mod names;
+mod report;
 mod z80;
 
 #[derive(Debug, Parser)]
@@ -73,6 +73,21 @@ enum Command {
     Emit {
         #[command(subcommand)]
         command: EmitCommand,
+    },
+    /// Write the Markdown report of one CPU.
+    Report {
+        #[arg(long, default_value = "master")]
+        cpu: String,
+        #[arg(long, default_value_t = 0)]
+        bank: u8,
+        #[arg(long = "seed")]
+        seeds: Vec<String>,
+        #[arg(long)]
+        baseline: Option<PathBuf>,
+        #[arg(long)]
+        symbols: Option<PathBuf>,
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
 }
 
@@ -274,6 +289,30 @@ fn run() -> Result<ExitCode> {
         Command::Analyze { command } => run_analyze(command, project.as_deref()),
         Command::Names { command } => run_names(command, project.as_deref()),
         Command::Emit { command } => run_emit(command, project.as_deref()),
+        Command::Report {
+            cpu,
+            bank,
+            seeds,
+            baseline,
+            symbols,
+            out,
+        } => {
+            let cpu: Cpu = cpu.parse().context("invalid --cpu")?;
+            let mut parsed_seeds = Vec::with_capacity(seeds.len());
+            for seed in &seeds {
+                parsed_seeds.push(parse_u16(seed)?);
+            }
+            report::report_cmd(&report::ReportRequest {
+                project: project.as_deref(),
+                cpu,
+                bank,
+                seeds: &parsed_seeds,
+                baseline: baseline.as_deref(),
+                symbols: symbols.as_deref(),
+                out: out.as_deref(),
+            })?;
+            Ok(ExitCode::SUCCESS)
+        }
     }
 }
 

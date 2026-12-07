@@ -57,8 +57,10 @@ pub fn build_image(
                 let region = regions
                     .get(&cpu_profile.tag)
                     .with_context(|| format!("ROM region {:?} was not loaded", cpu_profile.tag))?;
-                let start = entry.start as usize;
-                if start + window > region.len() {
+                // MAME `.rom()` always maps the region base at `entry.start`,
+                // so the region offset is 0, not the address.
+                let start = 0_usize;
+                if window > region.len() {
                     bail!(
                         "{cpu}: ROM window {:04X}-{:04X} exceeds region {:?} ({} bytes)",
                         entry.start,

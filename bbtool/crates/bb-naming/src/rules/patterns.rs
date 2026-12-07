@@ -21,7 +21,9 @@ const MAX_DELAY_INSTRUCTIONS: usize = 8;
 /// A polling leaf.
 const MAX_WAIT_INSTRUCTIONS: usize = 12;
 /// Beyond this size a copy/fill is only accepted in the entry block.
-const MAX_PATTERN_INSTRUCTIONS: usize = 24;
+const MAX_ENTRY_BLOCK_INSTRUCTIONS: usize = 24;
+/// A copy leaf that is dominated by the transfer.
+const MAX_PATTERN_INSTRUCTIONS: usize = 16;
 
 /// A pattern found in one function.
 struct Pattern {
@@ -151,21 +153,26 @@ fn memcpy(function: &Function, insns: &[Encoded]) -> Option<Pattern> {
                 None
             })?;
 
-    // A block copy is only the point of the function when the function is
-    // small, or when the copy sits in the entry block (a leaf wrapper).
-    if insns.len() > MAX_PATTERN_INSTRUCTIONS && !is_in_entry_block(function, addr) {
-        return None;
-    }
-
-    // `ld hl,nn`, `ld de,nn`, `ld bc,nn` before the block copy.
+    // `ld hl,nn`, `ld de,nn`, `ld bc,nn` before the block copy. A bare LDIR
+    // with no setup in the same function is a tail of code entered at an
+    // overlapping address, not a copy routine.
     let setup = insns[..position]
         .iter()
         .filter(|(_, bytes)| matches!(bytes[0], 0x21 | 0x11 | 0x01))
         .count();
-    let strong = setup >= 2;
+    if setup < 2 {
+        return None;
+    }
+
+    // A block copy is only the point of the function when the function is
+    // small, or when the copy sits in the entry block of a small wrapper.
+    if !is_dominated_by_copy(function, insns.len(), addr) {
+        return None;
+    }
+
     Some(Pattern {
         stem: "memcpy".to_owned(),
-        confidence: if strong { 0.9 } else { 0.85 },
+        confidence: 0.9,
         rule: "pattern/memcpy",
         detail: format!(
             "{mnemonic} block copy after {setup} source/destination/count setup load(s)"
@@ -190,7 +197,7 @@ fn memset(function: &Function, insns: &[Encoded]) -> Option<Pattern> {
     }
 
     let store_addr = insns[store].0;
-    if insns.len() > MAX_PATTERN_INSTRUCTIONS && !is_in_entry_block(function, store_addr) {
+    if !is_dominated_by_copy(function, insns.len(), store_addr) {
         return None;
     }
     Some(Pattern {
@@ -341,6 +348,13 @@ fn is_in_entry_block(function: &Function, addr: u16) -> bool {
         .blocks
         .iter()
         .any(|block| block.start == function.entry && block.contains(addr))
+}
+
+/// The copy/fill must be the dominant activity: a small function, or an
+/// entry-block wrapper that is still small enough to have no other purpose.
+fn is_dominated_by_copy(function: &Function, instruction_count: usize, addr: u16) -> bool {
+    instruction_count <= MAX_PATTERN_INSTRUCTIONS
+        || (instruction_count <= MAX_ENTRY_BLOCK_INSTRUCTIONS && is_in_entry_block(function, addr))
 }
 
 fn has_call(insns: &[Encoded]) -> bool {

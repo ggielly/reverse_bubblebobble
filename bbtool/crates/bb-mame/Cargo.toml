@@ -17,6 +17,7 @@ crc32fast.workspace = true
 hex.workspace = true
 tempfile.workspace = true
 bb-model.workspace = true
+bb-analysis = { path = "../bb-analysis" }
 
 [lints]
 workspace = true

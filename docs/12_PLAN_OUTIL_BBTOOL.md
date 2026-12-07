@@ -556,7 +556,24 @@ Ces deux règles sont implémentées dans `bb_model::EmissionNote` et
   23 tables, 8 077 xrefs, 6 sauts non résolus. Le banking du profil est
   désormais lu depuis `configure_entries` (`bank0` = offset `0x10000`), pas
   deviné.
-- Restent J6/J7 (`bb-naming`), J8 (émission C complète), J9 (`bb-mcp`).
+- **J6 terminé** : `bb-naming` propose les noms matériels (preuve MAME),
+  vecteurs, motifs (memcpy/memset/dispatch) et globals RAM, avec confiance,
+  preuves et validation. Sur le maître : 348 symboles, 0 erreur de politique.
+- **J8 terminé (émission)** : `bb-runtime-c` (bus, registres, flags exacts)
+  et `bb-emit-c` (abaissement 1:1, labels/goto, multi-fichiers, headers de
+  fidélité, `bb_unsupported` pour l'inconnu). Résultat : maître 682
+  fonctions / 61 fichiers / 80 407 lignes, esclave 45 / 7 / 5 611, son
+  167 / 16 / 28 033 ; les 81 fichiers compilent avec
+  `gcc -std=c11 -Wall -Wextra -Werror`. Test différentiel C vs interpréteur
+  `bb-z80` sur LD/ADC/SUB/CP/INC/DEC/DJNZ/CALL/RET/LDIR/DAA.
+- **J9 terminé** : `bb-mcp` expose 12 outils MCP en stdio
+  (`load_project`, `list_functions`, `get_function_context`,
+  `propose_names`, `validate_names`, `apply_names`, `diff_sets`,
+  `run_mame_trace`, `watch_address`, `export_c`, `build_and_test_c`,
+  `report`), avec cache d'analyse par `(cpu, bank, baseline)`, `dry_run`
+  par défaut et erreurs JSON. Handshake MCP testé.
+- Reste J7 (nommage LLM), désactivé par défaut, et les approfondissements :
+  traces MAME différentielles, `diff_sets` sur archives zip, backend 6801.
 
 Découverte d'intégration : `idalib` lance un worker détaché qui garde le
 `.i64` verrouillé après la fermeture du transport. `bb-ida` appelle

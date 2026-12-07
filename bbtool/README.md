@@ -6,9 +6,10 @@ firmware de cartes arcade MAME. Cible de référence : Bubble Bobble
 tout passe par un profil machine (`data/machines/<machine>/memmap.toml`).
 
 État : `bb-model`, `bb-mame`, `bb-ida`, `bb-z80`, `bb-analysis`,
-`bb-naming`, `bb-emit-c`, `bb-runtime-c` et la CLI `info` / `validate` /
-`ida` / `mame` / `z80` / `analyze` / `names` / `emit` sont opérationnels.
-`bb-mcp` reste à écrire.
+`bb-naming`, `bb-emit-c`, `bb-runtime-c`, `bb-mcp` et la CLI `info` /
+`validate` / `ida` / `mame` / `z80` / `analyze` / `names` / `emit` /
+`report` sont opérationnels. Seul J7 (nommage LLM) reste désactivé par
+défaut.
 
 ## Démarrage
 
@@ -128,6 +129,22 @@ bbtool emit test --dir ..\work\c
 Résultat de référence : **682 fonctions** (607 directes, 28 reconstruites,
 47 inconnues), **61 fichiers**, **80 407 lignes**, compilation
 `gcc -std=c11 -Wall -Wextra -Werror` sans erreur.
+
+## Serveur MCP
+
+```powershell
+cargo run -p bb-mcp -- --project data/project.toml
+```
+
+Transport stdio, binaire `bbtool-mcp`. Outils exposés :
+
+`load_project`, `list_functions`, `get_function_context`, `propose_names`,
+`validate_names`, `apply_names`, `diff_sets`, `run_mame_trace`,
+`watch_address`, `export_c`, `build_and_test_c`, `report`.
+
+Toutes les écritures sont en `dry_run` par défaut ; `apply_names` exige
+`dry_run: false` et passe par le backup/journal de `bb-ida`. Les erreurs
+d'argument sont des erreurs d'outil JSON, jamais des panics.
 
 ## Commandes IDA
 

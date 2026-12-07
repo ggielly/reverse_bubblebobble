@@ -4,8 +4,8 @@
  * SPACE: fixed
  * PART:  4
  * FUNCTIONS: 10 (direct 7, reconstructed 0, unknown 3)
- * WARNING: unknown-fidelity functions call the interpreter; they are not
- * equivalent C and must be reviewed.
+ * WARNING: unknown-fidelity functions stop at bb_unsupported(); they are
+ * not equivalent C and must be reviewed.
  * Every non-direct function carries a FIDELITY/PROBLEM header and its
  * original disassembly as comments.
  */

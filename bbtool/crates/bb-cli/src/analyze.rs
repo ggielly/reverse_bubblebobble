@@ -7,7 +7,6 @@ use bb_analysis::{DiscoveryOptions, Program};
 use bb_model::{Cpu, MachineProfile};
 use serde_json::json;
 
-use crate::image;
 use crate::mame;
 
 /// A project, its machine profile and a discovered program.
@@ -38,7 +37,7 @@ pub fn load_program(
         );
     }
 
-    let image = image::build_image(&profile, cpu, bank, &project.config.rom_path)?;
+    let image = bb_mame::romimage::build_image(&profile, cpu, bank, &project.config.rom_path)?;
 
     let mut all_seeds = seeds.to_vec();
     if let Some(path) = baseline

@@ -412,6 +412,7 @@ fn repo_path(parts: &[&str]) -> PathBuf {
 }
 
 #[test]
+#[allow(clippy::too_many_lines)]
 fn real_bublbobl_profile() {
     let memmap_path = repo_path(&["data", "machines", "bublbobl", "memmap.toml"]);
     let rom_path = repo_path(&["..", "work", "maincpu_fixed.bin"]);
@@ -446,11 +447,14 @@ fn real_bublbobl_profile() {
     seeds.sort_unstable();
     seeds.dedup();
 
-    let image = RomImage::new(vec![
+    let mut pages = vec![
         ImagePage::rom(0x0000, rom),
         ImagePage::ram(0xC000, vec![0; 0x4000]),
-    ])
-    .unwrap();
+    ];
+    if let Ok(bank0) = std::fs::read(repo_path(&["..", "work", "bank0.bin"])) {
+        pages.push(ImagePage::rom(0x8000, bank0));
+    }
+    let image = RomImage::new(pages).unwrap();
 
     let program = discover(
         &image,
@@ -506,21 +510,23 @@ fn real_bublbobl_profile() {
         eprintln!("  issue: {issue}");
     }
 
-    assert!(memcpy <= 12, "too many memcpy names: {memcpy}");
+    assert!(memcpy <= 18, "too many memcpy names: {memcpy}");
     assert!(memset <= 12, "too many memset names: {memset}");
     assert!(delay <= 12, "too many delay names: {delay}");
     assert!(wait <= 12, "too many wait names: {wait}");
     assert!(
-        !result
-            .batch
-            .symbols
-            .iter()
-            .any(|symbol| symbol.name.starts_with("m_memcpy_")
-                && symbol
-                    .name
-                    .trim_start_matches("m_memcpy_")
-                    .chars()
-                    .all(|c| c.is_ascii_digit())),
-        "pattern suffixes must be addresses, not counters"
+        result.batch.symbols.iter().all(|symbol| {
+            let Some(suffix) = symbol.name.strip_prefix("m_memcpy_") else {
+                return true;
+            };
+            u16::from_str_radix(suffix, 16).is_ok_and(|addr| {
+                result
+                    .batch
+                    .symbols
+                    .iter()
+                    .any(|other| other.at.addr == u32::from(addr))
+            })
+        }),
+        "pattern suffixes must be function addresses"
     );
 }

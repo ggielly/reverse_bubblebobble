@@ -26,6 +26,7 @@ pub mod driver;
 pub mod error;
 pub mod lua;
 pub mod project;
+pub mod romimage;
 pub mod roms;
 pub mod runner;
 pub mod trace;

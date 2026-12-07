@@ -1,10 +1,23 @@
-//! MCP server (step J9).
+//! MCP server exposing the `bbtool` pipeline.
 //!
-//! Tools to expose, all returning typed JSON and all write tools defaulting to
-//! `dry_run = true`:
+//! One stdio server, twelve tools, every write tool defaulting to
+//! `dry_run = true`. Tool arguments arrive as JSON objects; [`args::Args`]
+//! turns them into typed values and names the missing field on failure.
 //!
-//! `load_project`, `list_functions`, `get_function_context`, `propose_names`,
-//! `validate_names`, `apply_names`, `diff_sets`, `run_mame_trace`,
-//! `watch_address`, `export_c`, `build_and_test_c`, `report`.
-//!
-//! Transport: stdio for agent integration, streamable HTTP for long jobs.
+//! ```text
+//! cargo run -p bb-mcp -- --project data/project.toml
+//! ```
+
+pub mod args;
+pub mod schema;
+pub mod server;
+pub mod state;
+pub mod tools;
+
+pub use schema::tool_definitions;
+pub use server::BbServer;
+pub use state::ServerState;
+pub use tools::TOOL_NAMES;
+
+/// Name of the binary produced by this crate.
+pub const BINARY_NAME: &str = "bbtool-mcp";
