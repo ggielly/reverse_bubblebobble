@@ -465,54 +465,54 @@ name = "bank1"
 register_addr = 64320
 register_cpu = "master"
 value_expr = "(data ^ 4) & 7"
-notes = []
+notes = ["bank bank1: layout from configure_entries(start=0, count=8, base=0x10000, stride=0x4000)"]
 
 [[banks.entries]]
 index = 0
-region = "maincpu"
-offset = 0
-size = 16384
-
-[[banks.entries]]
-index = 1
-region = "maincpu"
-offset = 16384
-size = 16384
-
-[[banks.entries]]
-index = 2
-region = "maincpu"
-offset = 32768
-size = 16384
-
-[[banks.entries]]
-index = 3
-region = "maincpu"
-offset = 49152
-size = 16384
-
-[[banks.entries]]
-index = 4
 region = "maincpu"
 offset = 65536
 size = 16384
 
 [[banks.entries]]
-index = 5
+index = 1
 region = "maincpu"
 offset = 81920
 size = 16384
 
 [[banks.entries]]
-index = 6
+index = 2
 region = "maincpu"
 offset = 98304
 size = 16384
 
 [[banks.entries]]
-index = 7
+index = 3
 region = "maincpu"
 offset = 114688
+size = 16384
+
+[[banks.entries]]
+index = 4
+region = "maincpu"
+offset = 131072
+size = 16384
+
+[[banks.entries]]
+index = 5
+region = "maincpu"
+offset = 147456
+size = 16384
+
+[[banks.entries]]
+index = 6
+region = "maincpu"
+offset = 163840
+size = 16384
+
+[[banks.entries]]
+index = 7
+region = "maincpu"
+offset = 180224
 size = 16384
 
 [banks.evidence]

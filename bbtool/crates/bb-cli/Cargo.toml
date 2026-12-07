@@ -20,6 +20,7 @@ bb-model.workspace = true
 bb-ida = { path = "../bb-ida" }
 bb-mame = { path = "../bb-mame" }
 bb-z80 = { path = "../bb-z80" }
+bb-analysis = { path = "../bb-analysis" }
 
 [dev-dependencies]
 serde_json.workspace = true

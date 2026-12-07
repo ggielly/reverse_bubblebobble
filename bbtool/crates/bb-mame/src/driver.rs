@@ -1319,8 +1319,32 @@ fn collect_banks(
                     _ => None,
                 })
                 .unwrap_or_else(|| entry.size());
-            let (entries, mut bank_notes) =
+            let (mut entries, mut bank_notes) =
                 bank_entries(&bank_name, &expression, window, region_size, &region);
+            if let Some((start, count, base, stride)) = configure_entries_layout(docs, &bank_name) {
+                let mut built = Vec::new();
+                for step in 0..count {
+                    let Some(index) = start.checked_add(step).and_then(|v| u8::try_from(v).ok())
+                    else {
+                        continue;
+                    };
+                    let Some(offset) = base.checked_add(step.saturating_mul(stride)) else {
+                        continue;
+                    };
+                    built.push(BankEntry {
+                        index,
+                        region: region.clone(),
+                        offset,
+                        size: stride,
+                    });
+                }
+                if !built.is_empty() {
+                    entries = built;
+                    bank_notes.push(format!(
+                        "bank {bank_name}: layout from configure_entries(start={start}, count={count}, base={base:#X}, stride={stride:#X})"
+                    ));
+                }
+            }
             if let MapKind::BankWindow { bank } = &entry.kind
                 && bank != &bank_name
             {
@@ -1398,6 +1422,56 @@ fn membank_regex() -> &'static Regex {
         Regex::new(r#"membank\s*\(\s*"([^"]+)"\s*\)\s*->\s*set_entry\s*\(\s*([^;]+?)\s*\)\s*;"#)
             .expect("static pattern")
     })
+}
+
+/// Parse `membank("x")->configure_entries(start, count, &ROM[base], stride)`.
+///
+/// This is the authoritative bank layout: the base offset is not always zero
+/// (Bubble Bobble's bank window starts at `ROM[0x10000]`, after the fixed ROM).
+fn configure_entries_layout(docs: &[Doc<'_>], bank: &str) -> Option<(u32, u32, u32, u32)> {
+    static RE: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
+    let re = RE.get_or_init(|| {
+        Regex::new(
+            r#"membank\s*\(\s*"([^"]+)"\s*\)\s*->\s*configure_entries\s*\(\s*([^,]+?)\s*,\s*([^,]+?)\s*,\s*([^,]+?)\s*,\s*([^)]+?)\s*\)"#,
+        )
+        .expect("static pattern")
+    });
+    for doc in docs {
+        for line in &doc.lines {
+            for caps in re.captures_iter(&line.code) {
+                let Some(name) = caps.get(1) else { continue };
+                if name.as_str() != bank {
+                    continue;
+                }
+                let Some(start) = caps.get(2).and_then(|m| syntax::parse_number(m.as_str())) else {
+                    continue;
+                };
+                let Some(count) = caps.get(3).and_then(|m| syntax::parse_number(m.as_str())) else {
+                    continue;
+                };
+                let Some(base) = caps.get(4).and_then(|m| last_number(m.as_str())) else {
+                    continue;
+                };
+                let Some(stride) = caps.get(5).and_then(|m| syntax::parse_number(m.as_str()))
+                else {
+                    continue;
+                };
+                return Some((start, count, base, stride));
+            }
+        }
+    }
+    None
+}
+
+fn last_number(text: &str) -> Option<u32> {
+    static RE: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
+    let re = RE.get_or_init(|| {
+        Regex::new(r"(0[xX][0-9A-Fa-f_']+|[0-9][0-9_']*)").expect("static pattern")
+    });
+    re.captures_iter(text)
+        .filter_map(|caps| caps.get(1))
+        .filter_map(|m| syntax::parse_number(m.as_str()))
+        .last()
 }
 
 fn bank_entries(
@@ -1585,6 +1659,9 @@ mod tests {
         assert_eq!(bank.value_expr, "(data ^ 4) & 7");
         assert_eq!(bank.entries.len(), 8);
         assert!(bank.entries.iter().all(|entry| entry.size == 0x4000));
+        assert_eq!(bank.entries[0].offset, 0x10000, "after the fixed ROM");
+        assert_eq!(bank.entries[7].offset, 0x2C000);
+        assert_eq!(bank.entries[3].offset, 0x1C000);
         assert_eq!(bank.evidence.file, "bublbobl_m.cpp");
         assert_eq!(bank.evidence.line, 47);
     }

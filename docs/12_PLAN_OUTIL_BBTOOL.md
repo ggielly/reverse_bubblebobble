@@ -547,8 +547,16 @@ Ces deux règles sont implémentées dans `bb_model::EmissionNote` et
   produit l'IR, le listing stable utilisé dans les commentaires C, et un
   interpréteur à flags exacts. Vérifié sur la vraie ROM : le début de
   `bank0.bin` correspond instruction pour instruction au listing IDA.
-- Restent J5 (`bb-analysis`), J6/J7 (`bb-naming`), J8 (émission C complète),
-  J9 (`bb-mcp`).
+- **J5 terminé** : `bb-analysis` fournit `RomImage`, la découverte récursive
+  (reset, RST, NMI, IRQ, appels, cibles de saut), les blocs de base, les
+  arêtes arrière (boucles), les xrefs lecture/écriture/pointeur/port, la
+  reconnaissance de tables de saut `jp (hl)/(ix)` et l'accès aux champs
+  `(ix+d)/(iy+d)`, plus le diff d'images. Résultat sur le maître, semé avec
+  les 421 fonctions IDA : 682 fonctions, 4 508 blocs, 24 759 instructions,
+  23 tables, 8 077 xrefs, 6 sauts non résolus. Le banking du profil est
+  désormais lu depuis `configure_entries` (`bank0` = offset `0x10000`), pas
+  deviné.
+- Restent J6/J7 (`bb-naming`), J8 (émission C complète), J9 (`bb-mcp`).
 
 Découverte d'intégration : `idalib` lance un worker détaché qui garde le
 `.i64` verrouillé après la fermeture du transport. `bb-ida` appelle

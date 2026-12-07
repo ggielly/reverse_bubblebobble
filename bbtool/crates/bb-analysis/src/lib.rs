@@ -23,8 +23,8 @@ pub mod xrefs;
 
 pub use diff::{ByteDiff, DiffRange, diff_bytes, diff_ranges};
 pub use discover::{
-    Block, CallSite, DiscoveryOptions, Function, JumpTable, NMI_VECTOR, Program, Unresolved,
-    discover,
+    Block, CallSite, DiscoveryOptions, DiscoveryStats, Function, JumpTable, NMI_VECTOR, Program,
+    Unresolved, discover, discovery_stats,
 };
 pub use image::{ImageError, ImagePage, PageKind, RomImage};
 pub use xrefs::{FieldAccess, Xref, XrefKind, Xrefs, data_xrefs, indexed_accesses};

@@ -5,9 +5,10 @@ firmware de cartes arcade MAME. Cible de référence : Bubble Bobble
 (`bublbobl`, 1986) — 3 × Z80 (maître, esclave, son) + 1 × MC6801U4 — mais
 tout passe par un profil machine (`data/machines/<machine>/memmap.toml`).
 
-État : `bb-model`, `bb-mame`, `bb-ida`, `bb-z80`, `bb-emit-c` (planification
-multi-fichiers) et la CLI `info` / `validate` / `ida` / `mame` / `z80` sont
-opérationnels. `bb-analysis`, `bb-naming`, `bb-mcp` restent à écrire.
+État : `bb-model`, `bb-mame`, `bb-ida`, `bb-z80`, `bb-analysis`,
+`bb-emit-c` (planification multi-fichiers) et la CLI `info` / `validate` /
+`ida` / `mame` / `z80` / `analyze` sont opérationnels. `bb-naming` et
+`bb-mcp` restent à écrire, et l'émission C complète (J8) reste à brancher.
 
 ## Démarrage
 
@@ -31,7 +32,7 @@ cargo clippy --all-targets -- -D warnings
 | `bb-mame` | profil machine depuis les sources MAME (`memmap.toml`), CRC, runs headless, traces | opérationnel |
 | `bb-ida` | client `idalib-mcp` stdio, baseline verrouillée, `apply_names` dry-run + backup + journal | opérationnel |
 | `bb-z80` | décodeur 7 espaces d'opcodes, IR, interpréteur à flags exacts | opérationnel |
-| `bb-analysis` | découverte, CFG, xrefs, structures, diff de sets | squelette |
+| `bb-analysis` | découverte récursive, CFG, tables de saut, xrefs, champs indexés, diff de sets | opérationnel |
 | `bb-naming` | règles puis LLM, validation | squelette |
 | `bb-emit-c` | planification multi-fichiers + headers de fidélité | opérationnel (layout) |
 | `bb-runtime-c` | harnais Rust autour du runtime C | squelette |
@@ -83,6 +84,22 @@ bbtool z80 disasm ..\work\bank0.bin --base 0x8000 --count 20
 
 `mame memmap` n'écrit rien sans `--write`. Le profil produit contient les
 4 CPU, les cartes mémoire, le banking et les ROMs, avec `file:line` MAME.
+
+## Analyse statique
+
+```powershell
+# Découverte depuis reset + vecteurs + fonctions IDA
+bbtool analyze discover --cpu master --bank 0 `
+    --baseline ..\work\baseline_master.json --top 10
+
+# Résultat complet en JSON (fonctions, blocs, appels, appelants, tables)
+bbtool analyze discover --cpu master --bank 0 `
+    --baseline ..\work\baseline_master.json --json ..\work\analysis_master.json
+```
+
+Résultat de référence sur `bublbobl` (421 graines IDA) : **682 fonctions,
+4 508 blocs, 24 759 instructions, 23 tables de saut, 8 077 xrefs, 6 sauts
+non résolus**. Le CPU MCU est refusé explicitement (ce n'est pas un Z80).
 
 ## Commandes IDA
 

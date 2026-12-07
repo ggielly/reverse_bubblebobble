@@ -42,6 +42,8 @@ spéciaux suivants à être des potions.
   banking).
 - `work/baseline_master.json` — 421 fonctions du Z80 maître importées d'IDA
   comme symboles verrouillés (11 noms humains, 410 noms auto étiquetés).
+- `work/analysis_master.json` — découverte statique : 682 fonctions,
+  4 508 blocs, 24 759 instructions, 23 tables de saut, 8 077 xrefs.
 - `docs/13_GENERICITE.md` — ajouter une ROM, un set ou une carte sans coder
   de constante de jeu dans l'outil.
 - `work/main_bank0.bin.i64` — base IDA annotée du Z80 maître (fixe + banque 0).

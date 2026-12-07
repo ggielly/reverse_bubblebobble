@@ -8,7 +8,9 @@ use bb_model::{Cpu, MAYBE_THRESHOLD, SCHEMA_VERSION, SymbolBatch, WRITE_THRESHOL
 use clap::{Parser, Subcommand};
 use serde::Serialize;
 
+mod analyze;
 mod ida;
+mod image;
 mod mame;
 mod z80;
 
@@ -54,6 +56,36 @@ enum Command {
     Z80 {
         #[command(subcommand)]
         command: Z80Command,
+    },
+    /// Static analysis commands.
+    Analyze {
+        #[command(subcommand)]
+        command: AnalyzeCommand,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+enum AnalyzeCommand {
+    /// Discover functions, blocks, jump tables and xrefs.
+    Discover {
+        /// CPU slot: master, slave, sound, mcu.
+        #[arg(long, default_value = "master")]
+        cpu: String,
+        /// Bank selected in the banking register.
+        #[arg(long, default_value_t = 0)]
+        bank: u8,
+        /// Extra entry point (`0x1234` or decimal), repeatable.
+        #[arg(long = "seed")]
+        seeds: Vec<String>,
+        /// JSON symbol batch used to seed discovery (IDA baseline).
+        #[arg(long)]
+        baseline: Option<PathBuf>,
+        /// Write the full result as JSON.
+        #[arg(long)]
+        json: Option<PathBuf>,
+        /// Number of functions to list.
+        #[arg(long, default_value_t = 10)]
+        top: usize,
     },
 }
 
@@ -178,7 +210,37 @@ fn run() -> Result<ExitCode> {
         Command::Ida { command } => run_ida(command),
         Command::Mame { command } => run_mame(command, project.as_deref()),
         Command::Z80 { command } => run_z80(command),
+        Command::Analyze { command } => run_analyze(command, project.as_deref()),
     }
+}
+
+fn run_analyze(command: AnalyzeCommand, project: Option<&std::path::Path>) -> Result<ExitCode> {
+    match command {
+        AnalyzeCommand::Discover {
+            cpu,
+            bank,
+            seeds,
+            baseline,
+            json,
+            top,
+        } => {
+            let cpu: Cpu = cpu.parse().context("invalid --cpu")?;
+            let mut parsed_seeds = Vec::with_capacity(seeds.len());
+            for seed in &seeds {
+                parsed_seeds.push(parse_u16(seed)?);
+            }
+            analyze::discover_cmd(&analyze::DiscoverRequest {
+                project,
+                cpu,
+                bank,
+                seeds: &parsed_seeds,
+                baseline: baseline.as_deref(),
+                json_out: json.as_deref(),
+                top,
+            })?;
+        }
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 fn run_z80(command: Z80Command) -> Result<ExitCode> {

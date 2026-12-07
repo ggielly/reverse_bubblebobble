@@ -82,6 +82,7 @@ name = "bb-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "bb-analysis",
  "bb-ida",
  "bb-mame",
  "bb-model",

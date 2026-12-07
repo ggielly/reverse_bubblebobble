@@ -202,6 +202,65 @@ impl Program {
                 .map(move |unresolved| (function, unresolved))
         })
     }
+
+    /// Aggregate `(ix+d)` / `(iy+d)` accesses across the whole program, the
+    /// raw material for structure inference.
+    #[must_use]
+    pub fn field_accesses(&self) -> Vec<crate::xrefs::FieldAccess> {
+        use crate::xrefs::{FieldAccess, indexed_accesses};
+
+        let mut map: std::collections::BTreeMap<(bool, i8), (u32, u32, u16)> =
+            std::collections::BTreeMap::new();
+        for function in self.functions.values() {
+            for block in &function.blocks {
+                for decoded in &block.instructions {
+                    for (base, disp, write) in indexed_accesses(&decoded.insn) {
+                        let key = (base == Reg16::IY, disp);
+                        let entry = map.entry(key).or_insert((0, 0, decoded.addr));
+                        if write {
+                            entry.1 += 1;
+                        } else {
+                            entry.0 += 1;
+                        }
+                        entry.2 = entry.2.min(decoded.addr);
+                    }
+                }
+            }
+        }
+        map.into_iter()
+            .map(|((is_iy, disp), (reads, writes, first_site))| FieldAccess {
+                base: if is_iy { Reg16::IY } else { Reg16::IX },
+                disp,
+                reads,
+                writes,
+                first_site,
+            })
+            .collect()
+    }
+}
+
+/// Aggregate numbers of a discovery run.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DiscoveryStats {
+    pub functions: usize,
+    pub blocks: usize,
+    pub instructions: usize,
+    pub jump_tables: usize,
+    pub xrefs: usize,
+    pub unresolved: usize,
+}
+
+/// Compute [`DiscoveryStats`] for a program.
+#[must_use]
+pub fn discovery_stats(program: &Program) -> DiscoveryStats {
+    DiscoveryStats {
+        functions: program.functions.len(),
+        blocks: program.block_count(),
+        instructions: program.instruction_count(),
+        jump_tables: program.jump_tables.len(),
+        xrefs: program.xrefs.len(),
+        unresolved: program.unresolved().count(),
+    }
 }
 
 struct Discoverer<'a> {
@@ -709,6 +768,31 @@ mod tests {
                 .iter()
                 .any(|u| u.reason.contains("indirect jump"))
         );
+    }
+
+    #[test]
+    fn aggregates_indexed_fields() {
+        let mut rom = vec![0x76; 0x8000];
+        rom[0..7].copy_from_slice(&[0xDD, 0x7E, 0x03, 0xDD, 0x77, 0x04, 0xC9]);
+        let image = RomImage::new(vec![ImagePage::rom(0, rom)]).unwrap();
+        let program = discover(
+            &image,
+            &DiscoveryOptions {
+                seeds: vec![0x0000],
+                ..DiscoveryOptions::default()
+            },
+        );
+        let fields = program.field_accesses();
+        let read = fields
+            .iter()
+            .find(|field| field.base == Reg16::IX && field.disp == 3)
+            .expect("ix+3");
+        assert_eq!((read.reads, read.writes), (1, 0));
+        let write = fields
+            .iter()
+            .find(|field| field.base == Reg16::IX && field.disp == 4)
+            .expect("ix+4");
+        assert_eq!((write.reads, write.writes), (0, 1));
     }
 
     fn repo_path(parts: &[&str]) -> std::path::PathBuf {
