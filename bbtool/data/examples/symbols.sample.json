@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "symbols": [
+    {
+      "id": 1,
+      "at": { "cpu": "master", "space": { "kind": "rom_fixed" }, "addr": 0 },
+      "kind": "function",
+      "name": "m_reset",
+      "signature": "void(void)",
+      "summary": "Reset entry point of the master Z80.",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "work/main_bank0.bin.i64",
+          "addr": "0x0000",
+          "comment": "reset vector"
+        }
+      ],
+      "aliases": [],
+      "tags": ["vector"]
+    },
+    {
+      "id": 2,
+      "at": { "cpu": "master", "space": { "kind": "io" }, "addr": 64320 },
+      "kind": "io_port",
+      "name": "m_bank_select",
+      "summary": "Write-only banking latch: bits 0-2 ROM bank, bit 4 slave reset, bit 5 MCU reset, bit 6 display enable, bit 7 flip.",
+      "confidence": 1.0,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "mame_source",
+          "file": "src/mame/taito/bublbobl.cpp",
+          "line": 310,
+          "symbol": "bublbobl_bankswitch_w"
+        },
+        {
+          "kind": "mame_source",
+          "file": "src/mame/taito/bublbobl_m.cpp",
+          "line": 47,
+          "symbol": "membank(bank1)->set_entry((data ^ 4) & 7)"
+        }
+      ],
+      "aliases": ["bankswitch"],
+      "tags": ["hardware", "banking"]
+    },
+    {
+      "id": 3,
+      "at": { "cpu": "master", "space": { "kind": "ram" }, "addr": 58891 },
+      "kind": "global",
+      "name": "m_levels_started",
+      "type": { "kind": "u16" },
+      "summary": "16-bit count of started levels; wraps at 777 and increments E60A.",
+      "confidence": 0.98,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "trace",
+          "trace_id": "secret777-boot",
+          "frame": 600,
+          "detail": "E60B/E60C compared against 0x0309 at 0x225C"
+        }
+      ],
+      "aliases": ["levels_counter"],
+      "tags": ["counter", "secret-777"]
+    },
+    {
+      "id": 4,
+      "at": { "cpu": "slave", "space": { "kind": "rom_fixed" }, "addr": 169 },
+      "kind": "function",
+      "name": "s_level_decompress",
+      "signature": "void(void)",
+      "summary": "Decodes one 0x120-byte level record into 384 6-bit tile codes at E3E8.",
+      "confidence": 0.95,
+      "state": "validated",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "work/subcpu.bin.i64",
+          "addr": "0x00A9",
+          "comment": "level decompressor"
+        }
+      ],
+      "aliases": ["sub_A9"],
+      "tags": ["level"]
+    },
+    {
+      "id": 5,
+      "at": { "cpu": "mcu", "space": { "kind": "internal" }, "addr": 65534 },
+      "kind": "table",
+      "name": "mcu_reset_vector",
+      "type": { "kind": "u16" },
+      "summary": "MC6801U4 reset vector, points to 0xF000.",
+      "confidence": 1.0,
+      "state": "locked",
+      "evidence": [
+        {
+          "kind": "ida_db",
+          "db": "work/mcu6801.i64",
+          "addr": "0xFFFE",
+          "comment": "reset vector -> F000"
+        }
+      ],
+      "aliases": [],
+      "tags": ["vector", "mcu"]
+    }
+  ]
+}

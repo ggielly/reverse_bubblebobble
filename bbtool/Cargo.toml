@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.140"
+clap = { version = "4.6.10", features = ["derive"] }
+anyhow = "1.0.105"
+thiserror = "2.0.21"
+toml = "1.2.3"
+regex = "1.13.2"
+crc32fast = "1.5.6"
+hex = "0.4.3"
+tempfile = "3.27.0"
+
+bb-model = { path = "crates/bb-model" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_precision_loss = "allow"

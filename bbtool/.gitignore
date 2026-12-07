@@ -1,0 +1,6 @@
+/target
+/data/traces
+/data/backups
+/data/journal
+/data/symbols.sqlite
+/out

@@ -1,0 +1,28 @@
+[package]
+name = "bb-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "bbtool command line interface"
+
+[[bin]]
+name = "bbtool"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+bb-model.workspace = true
+bb-ida = { path = "../bb-ida" }
+bb-mame = { path = "../bb-mame" }
+bb-z80 = { path = "../bb-z80" }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

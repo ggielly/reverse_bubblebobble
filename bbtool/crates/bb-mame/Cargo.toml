@@ -1,0 +1,22 @@
+[package]
+name = "bb-mame"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "MAME source parsing, ROM verification and headless trace driver"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+regex.workspace = true
+crc32fast.workspace = true
+hex.workspace = true
+tempfile.workspace = true
+bb-model.workspace = true
+
+[lints]
+workspace = true

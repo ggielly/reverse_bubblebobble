@@ -1,0 +1,20 @@
+# Project description for bbtool.
+# Flat keys only. Relative paths are resolved against the directory that
+# contains `data/` (here: the bbtool workspace root).
+
+name = "Bubble Bobble (Japan, Ver 0.1)"
+machine = "bublbobl"
+romset = "bublbobl"
+
+# Loose ROM files (a78-*.bin) live at the repository root; rom_orig only
+# contains the zipped set. verify-roms reads loose files only.
+# Paths are resolved against the workspace root (the directory holding data/).
+rom_path = ".."
+
+# MAME executable; unset means "find mame on PATH".
+# mame_path = "C:/tools/mame/mame.exe"
+
+# MAME source tree used to parse the driver.
+source_dir = "../work/mame_src"
+
+data_dir = "data"

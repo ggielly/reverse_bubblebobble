@@ -1,0 +1,568 @@
+schema_version = 1
+id = "bublbobl"
+description = "Bubble Bobble (Japan, Ver 0.1)"
+year = 1986
+manufacturer = "Taito"
+mame_version = "0.289"
+source_file = "bublbobl.cpp"
+source_sha256 = "9eebe66b98b7c9b1a2842ccc60c965643ded91a6df98b8b8121fd1cf17583efe"
+dips = []
+notes = [
+    "region gfx1: ROMREGION_INVERT is not modelled",
+    "region plds: pal16l8.bin has no dump; entry skipped",
+    "region plds: pal16r4.bin has no dump; entry skipped",
+    "m_subcpu: vblank interrupt wired at bublbobl.cpp:952",
+    "m_maincpu: IRQ acknowledge callback set at bublbobl.cpp:994",
+    "DIP switches and input ports are not parsed: PORT_START blocks are out of scope",
+]
+
+[[cpus]]
+slot = "master"
+tag = "maincpu"
+clock_hz = 6000000
+notes = []
+
+[cpus.kind]
+kind = "z80"
+
+[[cpus.map]]
+start = 0
+end = 32767
+kind = "rom"
+access = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 294
+
+[[cpus.map]]
+start = 32768
+end = 49151
+kind = "bank_window"
+bank = "bank1"
+access = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 295
+
+[[cpus.map]]
+start = 49152
+end = 56575
+kind = "shared_ram"
+share = "videoram"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 296
+
+[[cpus.map]]
+start = 56576
+end = 57343
+kind = "shared_ram"
+share = "objectram"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 297
+
+[[cpus.map]]
+start = 57344
+end = 63487
+kind = "shared_ram"
+share = "share1"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 298
+
+[[cpus.map]]
+start = 63488
+end = 63999
+kind = "shared_ram"
+share = "palette"
+access = "read_write"
+handler = "write8"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 299
+
+[[cpus.map]]
+start = 64000
+end = 64000
+kind = "io"
+access = "read_write"
+mirror = 124
+handler = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 305
+
+[[cpus.map]]
+start = 64001
+end = 64001
+kind = "io"
+access = "read"
+mirror = 124
+handler = "common_sound_semaphores_r"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 306
+
+[[cpus.map]]
+start = 64003
+end = 64003
+kind = "io"
+access = "write"
+mirror = 124
+handler = "bublbobl_soundcpu_reset_w"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 307
+
+[[cpus.map]]
+start = 64128
+end = 64128
+kind = "io"
+access = "write"
+mirror = 127
+handler = "reset_w"
+device = "watchdog"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 308
+
+[[cpus.map]]
+start = 64256
+end = 64256
+kind = "io"
+access = "write"
+mirror = 63
+handler = "bublbobl_nmitrigger_w"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 309
+
+[[cpus.map]]
+start = 64320
+end = 64320
+kind = "io"
+access = "write"
+mirror = 63
+handler = "bublbobl_bankswitch_w"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 310
+
+[[cpus.map]]
+start = 64512
+end = 65535
+kind = "shared_ram"
+share = "mcu_sharedram"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 311
+
+[[cpus]]
+slot = "slave"
+tag = "subcpu"
+clock_hz = 6000000
+notes = []
+
+[cpus.kind]
+kind = "z80"
+
+[[cpus.map]]
+start = 0
+end = 32767
+kind = "rom"
+access = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 316
+
+[[cpus.map]]
+start = 57344
+end = 63487
+kind = "shared_ram"
+share = "share1"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 317
+
+[[cpus]]
+slot = "sound"
+tag = "audiocpu"
+clock_hz = 3000000
+notes = []
+
+[cpus.kind]
+kind = "z80"
+
+[[cpus.map]]
+start = 0
+end = 32767
+kind = "rom"
+access = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 348
+
+[[cpus.map]]
+start = 32768
+end = 36863
+kind = "ram"
+access = "read_write"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 349
+
+[[cpus.map]]
+start = 36864
+end = 36865
+kind = "io"
+access = "read_write"
+mirror = 4094
+handler = "read"
+device = "ym2203"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 350
+
+[[cpus.map]]
+start = 40960
+end = 40961
+kind = "io"
+access = "read_write"
+mirror = 4094
+handler = "read"
+device = "ym3526"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 351
+
+[[cpus.map]]
+start = 45056
+end = 45056
+kind = "io"
+access = "read_write"
+mirror = 4092
+handler = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 352
+
+[[cpus.map]]
+start = 45057
+end = 45057
+kind = "io"
+access = "read_write"
+mirror = 4092
+handler = "common_sound_semaphores_r"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 353
+
+[[cpus.map]]
+start = 45058
+end = 45058
+kind = "io"
+access = "write"
+mirror = 4092
+handler = "in_clear"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 354
+
+[[cpus.map]]
+start = 57344
+end = 65535
+kind = "rom"
+access = "read"
+
+[cpus.map.evidence]
+file = "bublbobl.cpp"
+line = 355
+
+[[cpus]]
+slot = "mcu"
+tag = "mcu"
+clock_hz = 4000000
+map = []
+notes = ["mcu: no AS_PROGRAM address map declared (internal or unmapped)"]
+
+[cpus.kind]
+kind = "m6801_u4"
+
+[[roms]]
+name = "a78-06-1.51"
+size = 32768
+crc = "567934b6"
+sha1 = "b0c4d49fd551f465d148c25c3e80b278835e2f0d"
+region = "maincpu"
+offset = 0
+
+[[roms]]
+name = "a78-05-1.52"
+size = 65536
+crc = "9f8ee242"
+sha1 = "924150d4e7e087a9b2b0a294c2d0e9903a266c6c"
+region = "maincpu"
+offset = 65536
+
+[[roms]]
+name = "a78-08.37"
+size = 32768
+crc = "ae11a07b"
+sha1 = "af7a335c8da637103103cc274e077f123908ebb7"
+region = "subcpu"
+offset = 0
+
+[[roms]]
+name = "a78-07.46"
+size = 32768
+crc = "4f9a26e8"
+sha1 = "3105b34b88a7134493c2b3f584729f8b0407a011"
+region = "audiocpu"
+offset = 0
+
+[[roms]]
+name = "a78-01.17"
+size = 4096
+crc = "b1bfb53d"
+sha1 = "31b8f31acd3aa394acd80db362774749842e1285"
+region = "mcu"
+offset = 0
+
+[[roms]]
+name = "a78-09.12"
+size = 32768
+crc = "20358c22"
+sha1 = "2297af6c53d5807bf90a8e081075b8c72a994fc5"
+region = "gfx1"
+offset = 0
+
+[[roms]]
+name = "a78-10.13"
+size = 32768
+crc = "930168a9"
+sha1 = "fd358c3c3b424bca285f67a1589eb98a345ff670"
+region = "gfx1"
+offset = 32768
+
+[[roms]]
+name = "a78-11.14"
+size = 32768
+crc = "9773e512"
+sha1 = "33c1687ee575d66bf0e98add45d06da827813765"
+region = "gfx1"
+offset = 65536
+
+[[roms]]
+name = "a78-12.15"
+size = 32768
+crc = "d045549b"
+sha1 = "0c12077d3ddc2ce6aa45a0224ad5540f3f218446"
+region = "gfx1"
+offset = 98304
+
+[[roms]]
+name = "a78-13.16"
+size = 32768
+crc = "d0af35c5"
+sha1 = "c5a89f4d73acc0db86654540b3abfd77b3757db5"
+region = "gfx1"
+offset = 131072
+
+[[roms]]
+name = "a78-14.17"
+size = 32768
+crc = "7b5369a8"
+sha1 = "1307b26d80e6f36ebe6c442bebec41d20066eaf9"
+region = "gfx1"
+offset = 163840
+
+[[roms]]
+name = "a78-15.30"
+size = 32768
+crc = "6b61a413"
+sha1 = "44eddf12fb46fceca2addbe6da929aaea7636b13"
+region = "gfx1"
+offset = 262144
+
+[[roms]]
+name = "a78-16.31"
+size = 32768
+crc = "b5492d97"
+sha1 = "d5b045e3ebaa44809757a4220cefb3c6815470da"
+region = "gfx1"
+offset = 294912
+
+[[roms]]
+name = "a78-17.32"
+size = 32768
+crc = "d69762d5"
+sha1 = "3326fef4e0bd86681a3047dc11886bb171ecb609"
+region = "gfx1"
+offset = 327680
+
+[[roms]]
+name = "a78-18.33"
+size = 32768
+crc = "9f243b68"
+sha1 = "32dce8d311a4be003693182a999e4053baa6bb0a"
+region = "gfx1"
+offset = 360448
+
+[[roms]]
+name = "a78-19.34"
+size = 32768
+crc = "66e9438c"
+sha1 = "b94e62b6fbe7f4e08086d0365afc5cff6e0ccafd"
+region = "gfx1"
+offset = 393216
+
+[[roms]]
+name = "a78-20.35"
+size = 32768
+crc = "9ef863ad"
+sha1 = "29f91b5a3765e4d6e6c3382db1d8d8297b6e56c8"
+region = "gfx1"
+offset = 425984
+
+[[roms]]
+name = "a71-25.41"
+size = 256
+crc = "2d0f8545"
+sha1 = "089c31e2f614145ef2743164f7b52ae35bc06808"
+region = "proms"
+offset = 0
+
+[[banks]]
+name = "bank1"
+register_addr = 64320
+register_cpu = "master"
+value_expr = "(data ^ 4) & 7"
+notes = []
+
+[[banks.entries]]
+index = 0
+region = "maincpu"
+offset = 0
+size = 16384
+
+[[banks.entries]]
+index = 1
+region = "maincpu"
+offset = 16384
+size = 16384
+
+[[banks.entries]]
+index = 2
+region = "maincpu"
+offset = 32768
+size = 16384
+
+[[banks.entries]]
+index = 3
+region = "maincpu"
+offset = 49152
+size = 16384
+
+[[banks.entries]]
+index = 4
+region = "maincpu"
+offset = 65536
+size = 16384
+
+[[banks.entries]]
+index = 5
+region = "maincpu"
+offset = 81920
+size = 16384
+
+[[banks.entries]]
+index = 6
+region = "maincpu"
+offset = 98304
+size = 16384
+
+[[banks.entries]]
+index = 7
+region = "maincpu"
+offset = 114688
+size = 16384
+
+[banks.evidence]
+file = "bublbobl_m.cpp"
+line = 47
+
+[[shared]]
+name = "mcu_sharedram"
+size = 1024
+consumers = ["master"]
+
+[shared.evidence]
+file = "bublbobl.cpp"
+line = 311
+
+[[shared]]
+name = "objectram"
+size = 768
+consumers = ["master"]
+
+[shared.evidence]
+file = "bublbobl.cpp"
+line = 297
+
+[[shared]]
+name = "palette"
+size = 512
+consumers = ["master"]
+
+[shared.evidence]
+file = "bublbobl.cpp"
+line = 299
+
+[[shared]]
+name = "share1"
+size = 6144
+consumers = [
+    "master",
+    "slave",
+]
+
+[shared.evidence]
+file = "bublbobl.cpp"
+line = 298
+
+[[shared]]
+name = "videoram"
+size = 7424
+consumers = ["master"]
+
+[shared.evidence]
+file = "bublbobl.cpp"
+line = 296

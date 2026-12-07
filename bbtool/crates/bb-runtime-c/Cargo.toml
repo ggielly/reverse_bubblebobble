@@ -1,0 +1,10 @@
+[package]
+name = "bb-runtime-c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Rust harness around the C runtime sources used by generated code"
+
+[lints]
+workspace = true

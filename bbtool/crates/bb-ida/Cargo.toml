@@ -1,0 +1,19 @@
+[package]
+name = "bb-ida"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Client for the idalib-mcp server, symbol import/export and write journal"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bb-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

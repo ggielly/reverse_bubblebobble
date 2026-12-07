@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<mamecheat version="1">
+  <!-- Bubble Bobble (Japan, Ver 0.1) - bublbobl
+       Cheats RAM uniquement : la protection MCU (FC85=37, FF97=4A, FF98=47,
+       I=0B, FC00=2E) n'est pas touchee. -->
+
+  <cheat desc="777 levels: crayon immediately (E60A=1)">
+    <script state="run">
+      <action>maincpu.pb@E60A=01</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@E60A=00</action>
+    </script>
+  </cheat>
+
+  <cheat desc="777 levels: set 16-bit counter to 776 (E60B/C=0308)">
+    <script state="run">
+      <action>maincpu.pb@E60B=08</action>
+      <action>maincpu.pb@E60C=03</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Item: shoes (distance counter E5E6=0C)">
+    <script state="run">
+      <action>maincpu.pb@E5E6=0C</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Item: purple umbrella (water bubbles E5E3=19)">
+    <script state="run">
+      <action>maincpu.pb@E5E3=19</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Item: rapid-fire candy (jumps E5E4=23)">
+    <script state="run">
+      <action>maincpu.pb@E5E4=23</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Item: continue lantern (P1 joins E5EF=05)">
+    <script state="run">
+      <action>maincpu.pb@E5EF=05</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Item: long-range candy (bubbles E5DF=23)">
+    <script state="run">
+      <action>maincpu.pb@E5DF=23</action>
+    </script>
+  </cheat>
+
+  <cheat desc="Force 100000-point bonus item (F677=08)">
+    <script state="run">
+      <action>maincpu.pb@F677=08</action>
+    </script>
+  </cheat>
+</mamecheat>

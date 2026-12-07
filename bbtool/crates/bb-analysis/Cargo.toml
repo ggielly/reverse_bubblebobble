@@ -1,0 +1,18 @@
+[package]
+name = "bb-analysis"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Code discovery, CFG, xrefs, structures and cross-set diff"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+bb-z80 = { path = "../bb-z80" }
+
+[dev-dependencies]
+serde_json.workspace = true

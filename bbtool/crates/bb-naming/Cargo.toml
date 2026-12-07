@@ -1,0 +1,10 @@
+[package]
+name = "bb-naming"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Rule-based and LLM naming engine with validation"
+
+[lints]
+workspace = true

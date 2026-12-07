@@ -1,0 +1,13 @@
+[package]
+name = "bb-emit-c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "CFG structuring and C emission with mandatory fidelity comments"
+
+[lints]
+workspace = true
+
+[dependencies]
+bb-model.workspace = true
