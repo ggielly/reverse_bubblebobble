@@ -102,7 +102,7 @@ octet n'est écrit.
 
 ```powershell
 bbtool emit c --cpu master --bank 0 `
-    --analysis ..\work\analysis_master.json `
+    --baseline data\baseline_names.json `
     --symbols data\proposals_master.json `
     --out ..\work\c
 ```
@@ -114,15 +114,16 @@ bbtool emit c --cpu master --bank 0 `
   d'origine en commentaire.
 - `Fidelity::Unknown` appelle `bb_unsupported()` au lieu de faire semblant.
 
-## 8. Compilation et tests différentiels
+## 8. Compilation
 
 ```powershell
 bbtool emit test --dir ..\work\c
 ```
 
-Compile le C généré avec le runtime (`gcc -std=c11 -Wall -Wextra -Werror`),
-puis compare l'état des registres à l'interpréteur `bb-z80` sur des routines
-synthétiques et, à terme, sur des traces MAME.
+Compile chaque `.c` généré avec le runtime
+(`gcc -std=c11 -Wall -Wextra -Werror`). Sur le maître : 682 fonctions
+(607 directes, 28 reconstruites, 47 inconnues), 61 fichiers, 80 407 lignes,
+compilation propre.
 
 ## 9. Rapport
 

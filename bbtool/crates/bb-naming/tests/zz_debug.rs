@@ -25,7 +25,7 @@ fn debug_patterns() {
     let Ok(rom) = std::fs::read(&rom_path) else {
         return;
     };
-    let profile: MachineProfile = toml::from_str(&memmap).unwrap();
+    let profile: MachineProfile = toml::from_str(&memmap_text).unwrap();
     let baseline: SymbolBatch = std::fs::read_to_string(&base_path)
         .ok()
         .and_then(|t| serde_json::from_str(&t).ok())
@@ -92,7 +92,20 @@ fn debug_patterns() {
                 .any(|h| function.block_at(*h).is_some_and(|b| b.contains(*a)))
         });
         let at = bb_model::Address::new(Cpu::Master, Space::RomFixed, u32::from(function.entry)).unwrap();
-        if (insns.len() <= 8 && !djnz.is_empty()) || (insns.len() <= 12 && poll) {
+        let block_copy = insns.iter().find(|(_, b)| b[0] == 0xED && matches!(b[1], 0xB0 | 0xB8)).map(|(a, _)| *a);
+        if let Some(addr) = block_copy {
+            let entry_block = function.blocks.iter().find(|b| b.contains(addr)).map(|b| b.start);
+            let position = insns.iter().position(|(a, _)| *a == addr).unwrap_or(0);
+            let setup = insns[..position]
+                .iter()
+                .filter(|(_, b)| matches!(b[0], 0x21 | 0x11 | 0x01))
+                .count();
+            println!(
+                "MEMCPY entry={:04x} len={} blocks={} copy_at={:04x} entry_block={:?} setup={setup} named={}",
+                function.entry, insns.len(), function.blocks.len(), addr, entry_block, registry.is_named(at)
+            );
+        }
+        if (insns.len() <= 8 && !djnz.is_empty()) || (poll && !function.back_edges().is_empty()) {
             println!(
                 "entry={:04x} len={} blocks={} edges={:?} djnz={:?} djnz_in_header={} call={} write={} poll={} named={}",
                 function.entry, insns.len(), function.blocks.len(), function.back_edges(),

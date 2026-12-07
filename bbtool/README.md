@@ -6,9 +6,9 @@ firmware de cartes arcade MAME. Cible de référence : Bubble Bobble
 tout passe par un profil machine (`data/machines/<machine>/memmap.toml`).
 
 État : `bb-model`, `bb-mame`, `bb-ida`, `bb-z80`, `bb-analysis`,
-`bb-emit-c` (planification multi-fichiers) et la CLI `info` / `validate` /
-`ida` / `mame` / `z80` / `analyze` sont opérationnels. `bb-naming` et
-`bb-mcp` restent à écrire, et l'émission C complète (J8) reste à brancher.
+`bb-naming`, `bb-emit-c`, `bb-runtime-c` et la CLI `info` / `validate` /
+`ida` / `mame` / `z80` / `analyze` / `names` / `emit` sont opérationnels.
+`bb-mcp` reste à écrire.
 
 ## Démarrage
 
@@ -33,9 +33,9 @@ cargo clippy --all-targets -- -D warnings
 | `bb-ida` | client `idalib-mcp` stdio, baseline verrouillée, `apply_names` dry-run + backup + journal | opérationnel |
 | `bb-z80` | décodeur 7 espaces d'opcodes, IR, interpréteur à flags exacts | opérationnel |
 | `bb-analysis` | découverte récursive, CFG, tables de saut, xrefs, champs indexés, diff de sets | opérationnel |
-| `bb-naming` | règles puis LLM, validation | squelette |
-| `bb-emit-c` | planification multi-fichiers + headers de fidélité | opérationnel (layout) |
-| `bb-runtime-c` | harnais Rust autour du runtime C | squelette |
+| `bb-naming` | règles matériel/vecteurs/motifs/données, validation | opérationnel |
+| `bb-emit-c` | planification multi-fichiers + headers de fidélité | opérationnel (émission 1:1) |
+| `bb-runtime-c` | runtime C : bus, registres, flags exacts, helpers | opérationnel (compilé par build.rs) |
 | `bb-mcp` | serveur MCP | squelette |
 
 ## Identité d'un symbole
@@ -114,6 +114,20 @@ Règles : matériel (1.0, preuve MAME), vecteurs (1.0), motifs
 (memcpy/memset/delay/wait_vblank/dispatch, 0.85–0.9), données RAM
 (0.6–0.7). Les collisions sont résolues par suffixe déterministe et les
 symboles humains verrouillés ne sont jamais dupliqués.
+
+## Émission C
+
+```powershell
+bbtool emit c --cpu master --bank 0 `
+    --baseline ..\work\baseline_master.json `
+    --symbols data\proposals_master.json `
+    --out ..\work\c
+bbtool emit test --dir ..\work\c
+```
+
+Résultat de référence : **682 fonctions** (607 directes, 28 reconstruites,
+47 inconnues), **61 fichiers**, **80 407 lignes**, compilation
+`gcc -std=c11 -Wall -Wextra -Werror` sans erreur.
 
 ## Commandes IDA
 
