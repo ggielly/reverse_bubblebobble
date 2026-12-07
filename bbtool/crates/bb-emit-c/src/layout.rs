@@ -141,7 +141,7 @@ fn file_header(cpu: Cpu, space: Space, part: usize, units: &[&FunctionUnit]) -> 
     );
     if unknown > 0 {
         out.push_str(
-            " * WARNING: unknown-fidelity functions call the interpreter; they are not\n * equivalent C and must be reviewed.\n",
+            " * WARNING: unknown-fidelity functions stop at bb_unsupported(); they are\n * not equivalent C and must be reviewed.\n",
         );
     }
     out.push_str(

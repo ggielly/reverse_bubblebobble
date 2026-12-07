@@ -46,6 +46,8 @@ spéciaux suivants à être des potions.
   4 508 blocs, 24 759 instructions, 23 tables de saut, 8 077 xrefs.
 - `docs/13_GENERICITE.md` — ajouter une ROM, un set ou une carte sans coder
   de constante de jeu dans l'outil.
+- `docs/14_FLUX_COMPLET.md` — pipeline de bout en bout (ingestion, analyse,
+  nommage, validation, IDA, C, compilation, rapport).
 - `work/main_bank0.bin.i64` — base IDA annotée du Z80 maître (fixe + banque 0).
 - `work/subcpu.bin.i64` — base IDA annotée du Z80 esclave.
 - `work/mcu6801.i64` — base IDA annotée du MC6801U4.

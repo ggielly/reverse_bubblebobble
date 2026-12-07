@@ -1,14 +1,63 @@
 //! `bbtool analyze …` commands.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
-use bb_analysis::{DiscoveryOptions, Program, discovery_stats};
-use bb_model::Cpu;
+use bb_analysis::{DiscoveryOptions, Program};
+use bb_model::{Cpu, MachineProfile};
 use serde_json::json;
 
 use crate::image;
 use crate::mame;
+
+/// A project, its machine profile and a discovered program.
+pub struct LoadedProgram {
+    pub profile: MachineProfile,
+    pub program: Program,
+}
+
+/// Load the project, build the CPU image and run discovery.
+pub fn load_program(
+    project_path: Option<&Path>,
+    cpu: Cpu,
+    bank: u8,
+    seeds: &[u16],
+    baseline: Option<&Path>,
+) -> Result<LoadedProgram> {
+    let project = mame::load(project_path)?;
+    let profile = mame::ensure_profile(&project)?;
+
+    let cpu_profile = profile
+        .cpu(cpu)
+        .with_context(|| format!("machine {} has no {cpu} CPU", profile.id))?;
+    if !cpu_profile.kind.is_z80() {
+        bail!(
+            "{} is a {}: the Z80 decoder does not apply (marked unsupported)",
+            cpu,
+            cpu_profile.kind.label()
+        );
+    }
+
+    let image = image::build_image(&profile, cpu, bank, &project.config.rom_path)?;
+
+    let mut all_seeds = seeds.to_vec();
+    if let Some(path) = baseline
+        && path.is_file()
+    {
+        let count = add_baseline_seeds(path, &image, &mut all_seeds)?;
+        println!("baseline: {count} seeds from {}", path.display());
+    }
+
+    let program = bb_analysis::discover(
+        &image,
+        &DiscoveryOptions {
+            seeds: all_seeds,
+            ..DiscoveryOptions::default()
+        },
+    );
+
+    Ok(LoadedProgram { profile, program })
+}
 
 /// Options of `bbtool analyze discover`.
 pub struct DiscoverRequest<'a> {
@@ -22,45 +71,18 @@ pub struct DiscoverRequest<'a> {
 }
 
 pub fn discover_cmd(request: &DiscoverRequest<'_>) -> Result<()> {
-    let project = mame::load(request.project)?;
-    let profile = mame::ensure_profile(&project)?;
-
-    let cpu_profile = profile
-        .cpu(request.cpu)
-        .with_context(|| format!("machine {} has no {} CPU", profile.id, request.cpu))?;
-    if !cpu_profile.kind.is_z80() {
-        bail!(
-            "{} is a {}: the Z80 decoder does not apply (marked unsupported)",
-            request.cpu,
-            cpu_profile.kind.label()
-        );
-    }
-
-    let image = image::build_image(
-        &profile,
+    let loaded = load_program(
+        request.project,
         request.cpu,
         request.bank,
-        &project.config.rom_path,
+        request.seeds,
+        request.baseline,
     )?;
 
-    let mut seeds = request.seeds.to_vec();
-    if let Some(path) = request.baseline {
-        let count = add_baseline_seeds(path, &image, &mut seeds)?;
-        println!("baseline: {count} seeds from {}", path.display());
-    }
-
-    let program = bb_analysis::discover(
-        &image,
-        &DiscoveryOptions {
-            seeds,
-            ..DiscoveryOptions::default()
-        },
-    );
-
-    let stats = discovery_stats(&program);
+    let stats = bb_analysis::discovery_stats(&loaded.program);
     println!(
         "{}: {} functions, {} blocks, {} instructions, {} jump tables, {} xrefs, {} unresolved",
-        profile.id,
+        loaded.profile.id,
         stats.functions,
         stats.blocks,
         stats.instructions,
@@ -69,10 +91,10 @@ pub fn discover_cmd(request: &DiscoverRequest<'_>) -> Result<()> {
         stats.unresolved
     );
 
-    print_top(&program, request.top);
+    print_top(&loaded.program, request.top);
 
     if let Some(path) = request.json_out {
-        write_json(path, &program)?;
+        write_json(path, &loaded.program)?;
         println!("wrote {}", path.display());
     }
     Ok(())
@@ -208,4 +230,10 @@ fn write_json(path: &Path, program: &Program) -> Result<()> {
     std::fs::write(path, serde_json::to_string_pretty(&value)?)
         .with_context(|| format!("writing {}", path.display()))?;
     Ok(())
+}
+
+/// Default path for `names propose` output.
+#[must_use]
+pub fn default_proposals_path(cpu: Cpu) -> PathBuf {
+    PathBuf::from(format!("data/proposals_{cpu}.json"))
 }

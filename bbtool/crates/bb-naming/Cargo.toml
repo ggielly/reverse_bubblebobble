@@ -8,3 +8,11 @@ description = "Rule-based and LLM naming engine with validation"
 
 [lints]
 workspace = true
+
+[dependencies]
+bb-model.workspace = true
+bb-analysis = { path = "../bb-analysis" }
+
+[dev-dependencies]
+serde_json.workspace = true
+toml.workspace = true

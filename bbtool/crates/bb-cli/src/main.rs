@@ -1,6 +1,6 @@
 //! `bbtool` command line entry point.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use anyhow::{Context, Result, bail};
@@ -9,9 +9,11 @@ use clap::{Parser, Subcommand};
 use serde::Serialize;
 
 mod analyze;
+mod emit;
 mod ida;
 mod image;
 mod mame;
+mod names;
 mod z80;
 
 #[derive(Debug, Parser)]
@@ -61,6 +63,65 @@ enum Command {
     Analyze {
         #[command(subcommand)]
         command: AnalyzeCommand,
+    },
+    /// Naming commands.
+    Names {
+        #[command(subcommand)]
+        command: NamesCommand,
+    },
+    /// C emission commands.
+    Emit {
+        #[command(subcommand)]
+        command: EmitCommand,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+enum EmitCommand {
+    /// Emit C for the discovered functions of one CPU.
+    C {
+        #[arg(long, default_value = "master")]
+        cpu: String,
+        #[arg(long, default_value_t = 0)]
+        bank: u8,
+        #[arg(long = "seed")]
+        seeds: Vec<String>,
+        #[arg(long)]
+        baseline: Option<PathBuf>,
+        /// Validated symbol batch used for function names.
+        #[arg(long)]
+        symbols: Option<PathBuf>,
+        #[arg(long, default_value = "out/c")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 1500)]
+        max_lines: usize,
+    },
+    /// Compile every generated .c with the runtime and gcc.
+    Test {
+        #[arg(long, default_value = "out/c")]
+        dir: PathBuf,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+enum NamesCommand {
+    /// Propose names from hardware facts, vectors, patterns and xrefs.
+    Propose {
+        /// CPU slot: master, slave, sound, mcu.
+        #[arg(long, default_value = "master")]
+        cpu: String,
+        /// Bank selected in the banking register.
+        #[arg(long, default_value_t = 0)]
+        bank: u8,
+        /// Extra entry point (`0x1234` or decimal), repeatable.
+        #[arg(long = "seed")]
+        seeds: Vec<String>,
+        /// JSON symbol batch used as locked baseline.
+        #[arg(long)]
+        baseline: Option<PathBuf>,
+        /// Output batch (defaults to data/proposals_<cpu>.json).
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
 }
 
@@ -211,7 +272,68 @@ fn run() -> Result<ExitCode> {
         Command::Mame { command } => run_mame(command, project.as_deref()),
         Command::Z80 { command } => run_z80(command),
         Command::Analyze { command } => run_analyze(command, project.as_deref()),
+        Command::Names { command } => run_names(command, project.as_deref()),
+        Command::Emit { command } => run_emit(command, project.as_deref()),
     }
+}
+
+fn run_emit(command: EmitCommand, project: Option<&std::path::Path>) -> Result<ExitCode> {
+    match command {
+        EmitCommand::C {
+            cpu,
+            bank,
+            seeds,
+            baseline,
+            symbols,
+            out,
+            max_lines,
+        } => {
+            let cpu: Cpu = cpu.parse().context("invalid --cpu")?;
+            let mut parsed_seeds = Vec::with_capacity(seeds.len());
+            for seed in &seeds {
+                parsed_seeds.push(parse_u16(seed)?);
+            }
+            emit::c_cmd(&emit::EmitRequest {
+                project,
+                cpu,
+                bank,
+                seeds: &parsed_seeds,
+                baseline: baseline.as_deref(),
+                symbols: symbols.as_deref(),
+                out: &out,
+                max_lines,
+            })?;
+        }
+        EmitCommand::Test { dir } => emit::test_cmd(&dir)?,
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+fn run_names(command: NamesCommand, project: Option<&std::path::Path>) -> Result<ExitCode> {
+    match command {
+        NamesCommand::Propose {
+            cpu,
+            bank,
+            seeds,
+            baseline,
+            out,
+        } => {
+            let cpu: Cpu = cpu.parse().context("invalid --cpu")?;
+            let mut parsed_seeds = Vec::with_capacity(seeds.len());
+            for seed in &seeds {
+                parsed_seeds.push(parse_u16(seed)?);
+            }
+            names::propose_cmd(&names::ProposeRequest {
+                project,
+                cpu,
+                bank,
+                seeds: &parsed_seeds,
+                baseline: baseline.as_deref(),
+                out: out.as_deref(),
+            })?;
+        }
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 fn run_analyze(command: AnalyzeCommand, project: Option<&std::path::Path>) -> Result<ExitCode> {
@@ -366,7 +488,7 @@ struct Report {
     issues: Vec<IssueOut>,
 }
 
-fn validate(path: &PathBuf, as_json: bool) -> Result<ExitCode> {
+fn validate(path: &Path, as_json: bool) -> Result<ExitCode> {
     let batch = load_batch(path)?;
     if batch.schema_version > SCHEMA_VERSION {
         bail!(
@@ -419,7 +541,7 @@ fn validate(path: &PathBuf, as_json: bool) -> Result<ExitCode> {
     })
 }
 
-fn load_batch(path: &PathBuf) -> Result<SymbolBatch> {
+pub(crate) fn load_batch(path: &Path) -> Result<SymbolBatch> {
     let text =
         std::fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))?;
     let value: serde_json::Value = serde_json::from_str(&text)

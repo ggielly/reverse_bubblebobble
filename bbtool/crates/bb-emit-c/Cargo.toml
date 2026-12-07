@@ -11,3 +11,8 @@ workspace = true
 
 [dependencies]
 bb-model.workspace = true
+bb-analysis = { path = "../bb-analysis" }
+bb-z80 = { path = "../bb-z80" }
+
+[dev-dependencies]
+tempfile.workspace = true

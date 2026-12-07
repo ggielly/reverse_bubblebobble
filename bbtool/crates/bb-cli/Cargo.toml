@@ -21,6 +21,8 @@ bb-ida = { path = "../bb-ida" }
 bb-mame = { path = "../bb-mame" }
 bb-z80 = { path = "../bb-z80" }
 bb-analysis = { path = "../bb-analysis" }
+bb-naming = { path = "../bb-naming" }
+bb-emit-c = { path = "../bb-emit-c" }
 
 [dev-dependencies]
 serde_json.workspace = true

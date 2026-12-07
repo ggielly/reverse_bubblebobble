@@ -101,6 +101,20 @@ Résultat de référence sur `bublbobl` (421 graines IDA) : **682 fonctions,
 4 508 blocs, 24 759 instructions, 23 tables de saut, 8 077 xrefs, 6 sauts
 non résolus**. Le CPU MCU est refusé explicitement (ce n'est pas un Z80).
 
+## Nommage
+
+```powershell
+bbtool names propose --cpu master --bank 0 `
+    --baseline ..\work\baseline_master.json `
+    --out data\proposals_master.json
+bbtool validate data\proposals_master.json
+```
+
+Règles : matériel (1.0, preuve MAME), vecteurs (1.0), motifs
+(memcpy/memset/delay/wait_vblank/dispatch, 0.85–0.9), données RAM
+(0.6–0.7). Les collisions sont résolues par suffixe déterministe et les
+symboles humains verrouillés ne sont jamais dupliqués.
+
 ## Commandes IDA
 
 ```powershell

@@ -16,9 +16,11 @@
 //! Fidelity rule: when the emitter does not translate instructions 1:1, the
 //! generated function is preceded by
 //! [`bb_model::EmissionNote::render_header`] and the original disassembly is
-//! kept as inline comments. `Fidelity::Unknown` functions must call the
-//! interpreter instead of pretending to work.
+//! kept as inline comments. `Fidelity::Unknown` functions must call
+//! `bb_unsupported` instead of pretending to work.
 
+pub mod emit;
 pub mod layout;
 
+pub use emit::{EmitError, EmitOptions, EmitResult, EmitStats, emit, emit_with_symbols};
 pub use layout::{DEFAULT_MAX_LINES, FunctionUnit, PlannedFile, plan_files};
